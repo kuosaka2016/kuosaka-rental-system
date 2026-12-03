@@ -39,14 +39,10 @@
     <div class="main-container">
         <div class="success-icon">🎉</div>
         <h1>予約が完了しました！</h1>
-        <p class="subtitle">以下の内容で社内レンタルの申し込みを受け付けました。必要に応じて、メールアプリから予約控えを作成してください。</p>
+        <p class="subtitle">以下の内容で社内レンタルの申し込みを受け付けました。内容をご確認ください。</p>
 
         <div class="info-card">
             <h2 class="section-title">👤 申込者情報</h2>
-            <div class="info-row">
-                <span class="info-label">予約番号:</span>
-                <span class="info-value" id="res-id">-</span>
-            </div>
             <div class="info-row">
                 <span class="info-label">ご芳名:</span>
                 <span class="info-value" id="res-name">-</span>
@@ -68,8 +64,8 @@
             </ul>
         </div>
 
-        <!-- メールアプリで控えを作成するボタン ＆ トップに戻るボタン -->
-        <a id="mail-link-btn" href="#" class="action-btn">📧 メールアプリで予約控えを作成</a>
+        <!-- 確実に表示されるメール送信ボタン ＆ トップに戻るボタン -->
+        <a id="mail-link-btn" href="#" class="action-btn">📧 予約内容をメールで送る（控え）</a>
         <a href="index.html" class="action-btn home-btn">トップページに戻る</a>
     </div>
 
@@ -93,7 +89,6 @@
             }
 
             // 申込者情報反映
-            document.getElementById('res-id').innerText = lastReservation.reservationId || '予約番号を確認できません';
             document.getElementById('res-name').innerText = lastReservation.userName;
             document.getElementById('res-dept').innerText = lastReservation.department;
             document.getElementById('res-email').innerText = lastReservation.email;
@@ -123,7 +118,6 @@
             const mailBody = encodeURIComponent(
                 `以下の内容で社内レンタルの予約を受け付けました。\n\n` +
                 `【申込者情報】\n` +
-                `予約番号: ${lastReservation.reservationId || '確認できません'}\n` +
                 `氏名: ${lastReservation.userName}\n` +
                 `所属部署: ${lastReservation.department}\n` +
                 `メール: ${lastReservation.email}\n\n` +

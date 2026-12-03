@@ -393,14 +393,7 @@
                 }
             }
 
-            const stockText = cardElement.querySelector('.stock-info')?.textContent || '';
-            const availableCount = Number(stockText.match(/[0-9]+/)?.[0] || 0);
             let existingItem = cart.find(item => item.id === productId && item.startDate === startDate && item.endDate === endDate);
-
-            if (existingItem && existingItem.quantity + quantity > availableCount) {
-                await showCustomAlert(`選択期間の空きは${availableCount}個です。カート内の数量を確認してください。`, "数量を確認してください");
-                return;
-            }
 
             if (existingItem) {
                 existingItem.quantity += quantity;

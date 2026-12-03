@@ -19,15 +19,8 @@
         .clear-cart-btn { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 0.4rem 0.8rem; border-radius: 0.5rem; font-size: 0.85rem; font-weight: bold; cursor: pointer; transition: background-color 0.2s; }
         .clear-cart-btn:hover { background-color: #e2e8f0; color: #1e293b; }
 
-        .cart-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .cart-table { width: 100%; min-width: 600px; border-collapse: collapse; margin-bottom: 0.5rem; }
+        .cart-table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
         .cart-table th, .cart-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
-        @media (max-width: 600px) {
-            .main-container { padding: 4.5rem 1rem 1.5rem; }
-            .cart-card, .form-section { padding: 1.25rem; }
-            h1 { font-size: 1.55rem; }
-            .cart-table th, .cart-table td { padding: 0.75rem; }
-        }
         .cart-table th { color: #206c8c; font-weight: bold; }
         
         .delete-item-btn { background-color: #ffebee; color: #c62828; border: none; padding: 0.4rem 0.8rem; border-radius: 0.4rem; cursor: pointer; font-weight: bold; font-size: 0.85rem; }
@@ -139,7 +132,6 @@
                     <h2>選択中の商品</h2>
                     <button class="clear-cart-btn" onclick="clearCart()">カートを空にする</button>
                 </div>
-                <div class="cart-table-scroll" role="region" aria-label="選択中の商品一覧。左右にスクロールできます" tabindex="0">
                 <table class="cart-table">
                     <thead>
                         <tr>
@@ -163,7 +155,7 @@
                 `;
             });
 
-            html += `</tbody></table></div>`;
+            html += `</tbody></table>`;
             cartArea.innerHTML = html;
         }
 
