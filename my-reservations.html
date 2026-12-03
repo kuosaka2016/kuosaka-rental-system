@@ -75,14 +75,18 @@
 
         <div class="search-card">
             <div class="search-group">
+                <label for="search-reservation-id">予約番号</label>
+                <input type="text" id="search-reservation-id" required autocomplete="off" placeholder="予約完了画面または控えで確認">
+            </div>
+            <div class="search-group">
                 <label for="search-email">予約時に登録したメールアドレス</label>
-                <input type="email" id="search-email" placeholder="例: taro_komatsu@global.komatsu">
+                <input type="email" id="search-email" required autocomplete="email" placeholder="例: taro_komatsu@global.komatsu">
             </div>
             <button class="search-btn" onclick="searchReservations()">予約を検索</button>
         </div>
 
         <div class="result-container" id="result-container">
-            <p style="text-align: center; color: #666;">メールアドレスを入力して「予約を検索」してください。</p>
+            <p style="text-align: center; color: #666;">予約番号と登録メールアドレスを入力して「予約を検索」してください。</p>
         </div>
     </div>
 
@@ -154,11 +158,12 @@
         }
 
         async function searchReservations() {
+            const reservationId = document.getElementById('search-reservation-id').value.trim();
             const email = document.getElementById('search-email').value.trim();
             const container = document.getElementById('result-container');
 
-            if (!email) {
-                await showModal("入力エラー", "メールアドレスを入力してください。");
+            if (!reservationId || !email) {
+                await showModal("入力エラー", "予約番号とメールアドレスを入力してください。");
                 return;
             }
 
@@ -168,6 +173,7 @@
                 const { data: rawData, error: resError } = await supabaseClient
                     .from('reservations')
                     .select('*')
+                    .eq('id', reservationId)
                     .eq('email', email)
                     .order('created_at', { ascending: false });
 
@@ -205,7 +211,7 @@
 
                     card.innerHTML = `
                         <div class="res-header">
-                            <span class="res-id">申込日時: ${escapeHtml(new Date(res.created_at).toLocaleString('ja-JP'))}</span>
+                            <span class="res-id">予約番号: ${escapeHtml(res.id)}<br>申込日時: ${escapeHtml(new Date(res.created_at).toLocaleString('ja-JP'))}</span>
                             <span class="res-status">${escapeHtml(res.status)}</span>
                         </div>
                         <div class="res-body">
@@ -224,7 +230,7 @@
                                     <div class="edit-row">
                                         <div>
                                             <label>新しい開始日</label>
-                                            <input type="date" id="new-start-${escapeHtml(res.id)}" value="${escapeHtml(res.start_date)}">
+                                            <input type="date" id="new-start-${escapeHtml(res.id)}" value="${escapeHtml(res.start_date)}" onchange="updateEditDateConstraints('${safeResId}')">
                                         </div>
                                         <div>
                                             <label>新しい終了日</label>
@@ -249,6 +255,21 @@
         function toggleEditForm(resId) {
             const form = document.getElementById(`edit-form-${resId}`);
             form.classList.toggle('active');
+            if (form.classList.contains('active')) updateEditDateConstraints(resId);
+        }
+
+        function updateEditDateConstraints(resId) {
+            const startInput = document.getElementById(`new-start-${resId}`);
+            const endInput = document.getElementById(`new-end-${resId}`);
+            if (!startInput || !endInput || !startInput.value) return;
+
+            const start = new Date(`${startInput.value}T00:00:00`);
+            const maxEnd = new Date(start);
+            maxEnd.setDate(maxEnd.getDate() + 30);
+            const maxEndText = `${maxEnd.getFullYear()}-${String(maxEnd.getMonth() + 1).padStart(2, '0')}-${String(maxEnd.getDate()).padStart(2, '0')}`;
+            endInput.min = startInput.value;
+            endInput.max = maxEndText;
+            if (endInput.value < startInput.value || endInput.value > maxEndText) endInput.value = maxEndText;
         }
 
         async function updateReservationPeriod(resId) {
@@ -261,6 +282,12 @@
             }
             if (newStart > newEnd) {
                 await showModal("入力エラー", "終了日は開始日以降の日付に設定してください。");
+                return;
+            }
+            const startDateObj = new Date(`${newStart}T00:00:00`);
+            const endDateObj = new Date(`${newEnd}T00:00:00`);
+            if ((endDateObj - startDateObj) / 86400000 > 30) {
+                await showModal("入力エラー", "レンタル期間は最長30日までです。");
                 return;
             }
 

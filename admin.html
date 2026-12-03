@@ -1166,7 +1166,7 @@
                             <div><strong>貸出日時:</strong> ${lentAtText}</div>
                             <div><strong>返却日時:</strong> ${returnedAtText}</div>
                         </div>
-                        <button onclick="deleteReservation('${safeResId}')" class="delete-btn" style="margin-top:.55rem;">予約を削除</button>
+                        <button onclick="cancelReservationAdmin('${safeResId}')" class="delete-btn" style="margin-top:.55rem;">予約をキャンセル</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -1293,7 +1293,7 @@
                     <td data-label="操作">
                         <div class="action-btns">
                             <button data-current-image-url="${safeImageAttr}" onclick="saveProduct(this, '${safeProdId}', this.dataset.currentImageUrl)" class="save-btn">変更を保存</button>
-                            <button onclick="deleteProduct('${safeProdId}')" class="delete-btn">削除</button>
+                            <button onclick="hideProduct('${safeProdId}')" class="delete-btn">商品を非表示</button>
                         </div>
                     </td>
                 `;
@@ -1472,18 +1472,21 @@
             }
         }
 
-        async function deleteReservation(reservationId) {
-            const confirmed = await showModal("予約の削除確認", "本当にこの予約を削除しますか？", true, "削除する", true);
+        async function cancelReservationAdmin(reservationId) {
+            const confirmed = await showModal("予約のキャンセル確認", "この予約をキャンセル状態にします。履歴は残ります。よろしいですか？", true, "キャンセルする", true);
             if (!confirmed) return;
 
             try {
-                await supabaseClient.from('reservation_items').delete().eq('reservation_id', reservationId);
-                await supabaseClient.from('reservations').delete().eq('id', reservationId);
-                loadReservations();
+                const { error } = await supabaseClient
+                    .from('reservations')
+                    .update({ status: 'キャンセル' })
+                    .eq('id', reservationId);
+                if (error) throw error;
+                await loadReservations();
             } catch (err) {
                 console.error(err);
-                await showModal("エラー", "削除に失敗しました。\n" + err.message);
-                loadReservations();
+                await showModal("エラー", "キャンセルに失敗しました。\n" + err.message);
+                await loadReservations();
             }
         }
 
@@ -1594,17 +1597,21 @@
             }
         }
 
-        async function deleteProduct(productId) {
-            const confirmed = await showModal("商品の削除確認", "本当にこの商品を削除しますか？", true, "削除する", true);
+        async function hideProduct(productId) {
+            const confirmed = await showModal("商品の非表示確認", "この商品を予約画面で非表示にします。商品情報と予約履歴は残ります。よろしいですか？", true, "非表示にする", true);
             if (!confirmed) return;
 
             try {
-                await supabaseClient.from('product_units').delete().eq('product_id', productId);
-                await supabaseClient.from('products').delete().eq('id', productId);
-                loadProducts();
+                const { error } = await supabaseClient
+                    .from('products')
+                    .update({ is_active: false })
+                    .eq('id', productId);
+                if (error) throw error;
+                await loadProducts();
+                await showModal("完了", "商品を予約画面から非表示にしました。");
             } catch (err) {
                 console.error(err);
-                await showModal("エラー", "削除に失敗しました。\n" + err.message);
+                await showModal("エラー", "商品の非表示に失敗しました。\n" + err.message);
             }
         }
 
