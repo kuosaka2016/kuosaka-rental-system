@@ -123,7 +123,7 @@ body.embedded .map-wrap{padding:12px}
 <section class="panel"><div class="panel-head"><h2>倉庫MAP</h2><div class="hint">検索した品物の棚は黄色でハイライトされます</div></div><div class="layout-toolbar"><button class="btn soft" id="layoutToggle" type="button">✥ レイアウト編集</button><button class="btn primary" id="layoutAdd" type="button" style="display:none">＋ 棚を追加</button><button class="btn soft" id="layoutDone" type="button" style="display:none">✓ 編集を終了</button><span class="layout-help" id="layoutHelp">棚をクリックすると保管品の詳細を確認できます</span></div><div class="map-wrap"><div class="map" id="map"><div class="area-note"><div class="r">青棚：レンタル品</div><div>白棚：備品</div></div></div></div></section><section class="panel unplaced" id="unplacedPanel"><h3>📦 レンタルサイトの個体（保管場所が未設定） <span id="unplacedCount" class="badge">0</span></h3><p>レンタルサイトで登録された個体番号を自動取得します。「配置する」で棚と段を指定できます。商品名・個体番号はレンタルサイトの情報を参照します。</p><div class="unplaced-items" id="unplacedItems"><span class="hint">レンタルサイトの商品情報を読み込んでいます。</span></div></section>
 </main></div>
 <aside class="drawer" id="drawer"><div class="drawer-head"><div><small style="color:#6b7785">SHELF</small><h3 id="drawerTitle">A棚</h3></div><button class="close" id="closeDrawer">×</button></div><div class="drawer-body" id="drawerBody"></div></aside>
-<div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle">保管品を追加</h3><div class="form"><div class="field full"><label>品名</label><input id="fName" placeholder="例：スーツケース（小）"></div><div class="field"><label>管理NO.</label><input id="fNo" placeholder="例：1"></div><div class="field"><label>区分</label><select id="fType"><option value="レンタル品">レンタル品</option><option value="備品">備品</option></select></div><div class="field"><label>棚</label><select id="fShelf"></select></div><div class="field"><label>段番号</label><select id="fLevel"></select></div><div class="field"><label for="fDate">登録日</label><input id="fDate" type="date"></div><div class="field"><label for="fStatus">状態</label><select id="fStatus"><option value="良">良</option><option value="交換">交換</option><option value="廃棄">廃棄</option><option value="">未設定</option></select></div><div class="field full" id="linkedUnitField"><label for="fLinkedUnit">レンタルサイトの個体番号と紐付け（任意）</label><select id="fLinkedUnit"><option value="">紐付けなし（倉庫単独管理）</option></select><div class="linked-input-note">同じ個体を二重登録しないため、レンタルサイトにある個体から選択します。</div></div><div class="field full"><label>備考</label><input id="fNote" placeholder="任意"></div></div><div class="modal-actions"><button class="btn soft" id="cancelModal">キャンセル</button><button class="btn danger" id="deleteBtn" style="display:none">削除</button><button class="btn primary" id="saveBtn">保存</button></div></div></div>
+<div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle">保管品を追加</h3><div class="form"><div class="field full"><label>品名</label><input id="fName" placeholder="例：スーツケース（小）"></div><div class="field"><label>管理NO.</label><input id="fNo" placeholder="例：1"></div><div class="field"><label>区分</label><select id="fType"><option value="レンタル品">レンタル品</option><option value="備品">備品</option></select></div><div class="field"><label>棚</label><select id="fShelf"></select></div><div class="field"><label>段番号</label><select id="fLevel"></select></div><div class="field"><label for="fDate">登録日</label><input id="fDate" type="date"></div><div class="field"><label for="fStatus">状態</label><select id="fStatus"><option value="良">良</option><option value="交換">交換</option><option value="廃棄">廃棄</option><option value="">未設定</option></select></div><div class="field full" id="rentalProductField"><label for="fRentalProduct">レンタルサイトの商品を選択</label><select id="fRentalProduct"><option value="">商品を選択してください</option></select></div><div class="field full" id="linkedUnitField"><label for="fLinkedUnit">個体番号（NO.1、NO.2など）を選択</label><select id="fLinkedUnit"><option value="">先に商品を選択してください</option></select><div class="linked-input-note" id="rentalSelectionHint">登録済みの商品と個体番号を選択します。同じ個体の重複配置はできません。</div></div><div class="field full"><label>備考</label><input id="fNote" placeholder="任意"></div></div><div class="modal-actions"><button class="btn soft" id="cancelModal">キャンセル</button><button class="btn danger" id="deleteBtn" style="display:none">削除</button><button class="btn primary" id="saveBtn">保存</button></div></div></div>
 <div class="modal-bg" id="detailBg" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal"><h3 id="detailTitle">保管品の詳細</h3><div id="detailContent" class="detail-grid"></div><div class="modal-actions"><button type="button" class="btn soft" id="detailClose">閉じる</button><button type="button" class="btn primary" id="detailEdit">この品物を編集</button></div></div></div>
 <div class="modal-bg" id="bulkBg" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
   <div class="modal bulk-modal">
@@ -438,27 +438,49 @@ function renderUnplaced(){
 const oldRenderAllForRental=renderAll;
 renderAll=function(){oldRenderAllForRental();renderUnplaced();};
 const baseOpenModalForRental=openModal;
+function rentalProducts(){
+ const map=new Map();rentalCatalog.forEach(u=>{if(!map.has(u.productId))map.set(u.productId,{id:u.productId,name:u.productName,category:u.category});});
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+}
+function updateRentalProductOptions(productId=''){
+ const el=$('#fRentalProduct');el.innerHTML='<option value="">商品を選択してください</option>'+rentalProducts().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}（${esc(p.category)}）</option>`).join('');
+ el.value=productId;el.disabled=!catalogReady;
+}
+function updateRentalUnitOptions(productId='',linked=''){
+ const select=$('#fLinkedUnit');const taken=new Set(items.filter(i=>i.id!==editingId).map(i=>cleanKey(i.linkedUnitId)).filter(Boolean));
+ const options=rentalCatalog.filter(u=>u.productId===productId&&(!taken.has(u.id)||u.id===linked));
+ select.innerHTML='<option value="">個体番号を選択してください</option>'+options.map(u=>`<option value="${esc(u.id)}">${esc(u.number)}${u.id===linked?'（配置済み・編集中）':''}</option>`).join('');
+ if(linked&&!options.some(u=>u.id===linked))select.innerHTML+=`<option value="${esc(linked)}">既存個体（商品一覧で確認できません）</option>`;
+ select.value=linked;select.disabled=!catalogReady||!productId;
+ $('#rentalSelectionHint').textContent=!catalogReady?'商品一覧を読み込めません。更新ボタンで再取得してください。':!productId?'先に商品を選択してください。':options.length?'個体番号を選んでください。配置済みの番号は候補から除外しています。':'選択可能な個体がありません。商品一覧で個体番号を登録してください。';
+}
+function syncRentalFields(){
+ const rental=$('#fType').value==='レンタル品';
+ $('#rentalProductField').style.display=rental?'':'none';$('#linkedUnitField').style.display=rental?'':'none';
+ $('#fName').closest('.field').style.display=rental?'none':'';$('#fNo').closest('.field').style.display=rental?'none':'';
+ if(rental){const u=rentalCatalog.find(x=>x.id===$('#fLinkedUnit').value);$('#fName').value=u?.productName||'';$('#fNo').value=u?.number||'';}
+}
 openModal=function(data=null){
  baseOpenModalForRental(data);
- const select=$('#fLinkedUnit');const linked=data?.linkedUnitId||'';
- const taken=new Set(items.filter(i=>i.id!==data?.id).map(i=>cleanKey(i.linkedUnitId)).filter(Boolean));
- select.innerHTML='<option value="">紐付けなし（倉庫単独管理）</option>'+rentalCatalog.filter(u=>!taken.has(u.id)||u.id===linked).map(u=>`<option value="${esc(u.id)}">${esc(u.productName)} / ${esc(u.number)} (${esc(u.category)})</option>`).join('');
- if(linked&&!rentalCatalog.some(u=>u.id===linked))select.innerHTML+=`<option value="${esc(linked)}">${esc(linked)}（サイト側で個体が見つかりません）</option>`;
- select.value=linked;select.disabled=!catalogReady||!rentalCatalog.length;
- const known=linked?rentalCatalog.find(u=>u.id===String(linked)):null;
- if(known){$('#fName').value=known.productName;$('#fNo').value=known.number;}
- $('#fName').readOnly=!!known;$('#fNo').readOnly=!!known;
- $('#fName').title=known?'レンタルサイト側の商品名を参照しています':'';
- $('#fNo').title=known?'レンタルサイト側の個体番号を参照しています':'';
+ const linked=String(data?.linkedUnitId||'');const unit=rentalCatalog.find(u=>u.id===linked);
+ const isRental=!!linked||data?.type==='レンタル品'||(!data?.id&&$('#fType').value==='レンタル品');
+ if(isRental)$('#fType').value='レンタル品';
+ updateRentalProductOptions(unit?.productId||'');updateRentalUnitOptions(unit?.productId||'',linked);
+ syncRentalFields();
 };
-$('#fLinkedUnit').addEventListener('change',ev=>{
- const unit=rentalCatalog.find(u=>u.id===ev.target.value);
- if(unit){$('#fName').value=unit.productName;$('#fNo').value=unit.number;$('#fType').value='レンタル品';}
- $('#fName').readOnly=!!unit;$('#fNo').readOnly=!!unit;
+$('#fRentalProduct').addEventListener('change',e=>{updateRentalUnitOptions(e.target.value);syncRentalFields();});
+$('#fLinkedUnit').addEventListener('change',syncRentalFields);
+$('#fType').addEventListener('change',()=>{
+ if($('#fType').value==='備品'){$('#fRentalProduct').value='';updateRentalUnitOptions();$('#fName').value='';$('#fNo').value='';}
+ syncRentalFields();
 });
 // When connected, the database write must succeed BEFORE a local UI changes.
 $('#saveBtn').onclick=async()=>{
- const name=$('#fName').value.trim();if(!name){alert('品名を入力してください');return;}
+ const isRental=$('#fType').value==='レンタル品';
+ if(isRental&&!catalogReady){alert('レンタル商品一覧の取得が完了していません。更新してください。');return;}
+ if(isRental&&!$('#fRentalProduct').value){alert('レンタル商品を選択してください。');return;}
+ if(isRental&&!$('#fLinkedUnit').value){alert('個体番号を選択してください。');return;}
+ const name=$('#fName').value.trim();if(!name){alert('品名を確認してください');return;}
  const shelf=$('#fShelf').value,level=Number($('#fLevel').value);
  if(!shelfDefs[shelf]||!shelfDefs[shelf].levels.includes(level)){alert('棚と段を確認してください');return;}
  const linkedUnitId=$('#fLinkedUnit').value;
