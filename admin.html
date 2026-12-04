@@ -524,17 +524,18 @@
             #section-products .card:last-child td:nth-child(2)::before { content: "商品名"; }
             #section-products .card:last-child td:nth-child(3)::before { content: "カテゴリ"; }
             #section-products .card:last-child td:nth-child(4)::before { content: "在庫数"; }
-            #section-products .card:last-child td:nth-child(5)::before { content: "公開状態"; }
-            #section-products .card:last-child td:nth-child(6)::before { content: "個体番号"; }
-            #section-products .card:last-child td:nth-child(7)::before { content: "操作"; }
+            #section-products .card:last-child td:nth-child(5)::before { content: "利用回数"; }
+            #section-products .card:last-child td:nth-child(6)::before { content: "公開状態"; }
+            #section-products .card:last-child td:nth-child(7)::before { content: "個体番号"; }
+            #section-products .card:last-child td:nth-child(8)::before { content: "操作"; }
 
             #section-products .card:last-child td:nth-child(1) {
                 grid-row: span 3;
                 align-self: start;
             }
 
-            #section-products .card:last-child td:nth-child(6),
-            #section-products .card:last-child td:nth-child(7) {
+            #section-products .card:last-child td:nth-child(7),
+            #section-products .card:last-child td:nth-child(8) {
                 grid-column: 1 / -1;
             }
 
@@ -623,6 +624,7 @@
             cursor: not-allowed;
             touch-action: auto;
         }
+        .usage-count { display:inline-block; font-size:1.15rem; font-weight:800; color:#206c8c; background:#e8f4f8; padding:.35rem .8rem; border-radius:10px; }
         #product-list tr.product-dragging {
             opacity: 0.58;
             outline: 2px dashed #206c8c;
@@ -781,6 +783,7 @@
                             <th>商品名</th>
                             <th>カテゴリ</th>
                             <th>在庫数</th>
+                            <th>利用回数</th>
                             <th>公開状態</th>
                             <th>個体番号一覧 (カンマ区切り)</th>
                             <th>操作</th>
@@ -788,7 +791,7 @@
                     </thead>
                     <tbody id="product-list">
                         <tr>
-                            <td colspan="7" style="text-align: center;">商品を読み込んでいます...</td>
+                            <td colspan="8" style="text-align: center;">商品を読み込んでいます...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -843,6 +846,7 @@
         let allResItemsData = [];
         let allProductsData = [];
         let allUnitsData = [];
+        let productUsageCounts = new Map();
         let currentStatusFilter = 'all';
         let currentQuickFilter = null;
         let currentCategoryFilter = 'all';
@@ -1225,6 +1229,36 @@
             }
         }
 
+        // 利用回数：返却済の予約に含まれる数量の累計。予約中・貸出中・キャンセルは対象外。
+        // Supabaseの通常の1000行上限に対応するため、ページ単位で全件取得する。
+        async function fetchAllUsageRows(table, columns, configure = q => q) {
+            const result = [];
+            const pageSize = 500;
+            for (let start = 0; ; start += pageSize) {
+                if (start > 200000) throw new Error('履歴が多いため集計を中断しました。');
+                const { data, error } = await configure(supabaseClient.from(table).select(columns)).range(start, start + pageSize - 1);
+                if (error) throw error;
+                result.push(...(data || []));
+                if (!data || data.length < pageSize) break;
+            }
+            return result;
+        }
+
+        async function loadProductUsageCounts() {
+            const completed = await fetchAllUsageRows('reservations', 'id', q => q.eq('status', '返却済'));
+            const completedIds = new Set(completed.map(r => String(r.id)));
+            if (!completedIds.size) return new Map();
+            const history = await fetchAllUsageRows('reservation_items', 'reservation_id,product_id,quantity');
+            const counts = new Map();
+            for (const row of history) {
+                if (!completedIds.has(String(row.reservation_id))) continue;
+                const key = String(row.product_id);
+                const qty = Number(row.quantity);
+                counts.set(key, (counts.get(key) || 0) + (Number.isFinite(qty) && qty > 0 ? qty : 1));
+            }
+            return counts;
+        }
+
         async function loadProducts() {
             try {
                 const { data: products, error: prodError } = await supabaseClient
@@ -1239,10 +1273,16 @@
 
                 allProductsData = products || [];
                 allUnitsData = units || [];
+                try {
+                    productUsageCounts = await loadProductUsageCounts();
+                } catch (usageError) {
+                    console.error('利用回数の取得に失敗', usageError);
+                    productUsageCounts = null;
+                }
                 renderProductList();
             } catch (err) {
                 console.error(err);
-                document.getElementById('product-list').innerHTML = `<tr><td colspan="7" style="color:red; text-align:center;">エラーが発生しました: ${escapeHtml(err.message)}</td></tr>`;
+                document.getElementById('product-list').innerHTML = `<tr><td colspan="8" style="color:red; text-align:center;">エラーが発生しました: ${escapeHtml(err.message)}</td></tr>`;
             }
         }
 
@@ -1262,7 +1302,7 @@
             });
 
             if (filteredProducts.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">該当する商品はありません。</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">該当する商品はありません。</td></tr>';
                 return;
             }
 
@@ -1280,6 +1320,7 @@
                 const prodUnits = allUnitsData.filter(u => u.product_id === prod.id);
                 const unitNumbersStr = prodUnits.map(u => u.unit_number).join(', ');
                 const isActive = prod.is_active !== false;
+                const usageCount = productUsageCounts === null ? '取得失敗' : (productUsageCounts.get(String(prod.id)) || 0);
 
                 tr.innerHTML = `
                     <td data-label="画像 / 変更">
@@ -1299,6 +1340,7 @@
                         </select>
                     </td>
                     <td data-label="在庫数"><input type="number" id="stock-${prod.id}" value="${prod.total_stock || prodUnits.length}" min="1" class="table-input" style="width: 70px;"></td>
+                    <td data-label="利用回数"><strong class="usage-count">${escapeHtml(usageCount)}</strong><small style="display:block;color:#64748b">返却済の累計</small></td>
                     <td data-label="公開状態">
                         <select id="active-${prod.id}" class="table-select">
                             <option value="true" ${isActive ? 'selected' : ''}>🟢 公開中</option>
