@@ -106,10 +106,15 @@
 .login-modal{max-width:460px}.login-modal p{font-size:13px;color:var(--muted);line-height:1.7}.login-modal .field{margin-bottom:12px}.login-modal .field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px}
 #remoteLoginMsg{color:#a02c2c;font-size:13px;min-height:20px}.unit-tag{display:inline-block;background:#e9f4ff;color:#0869b4;padding:3px 7px;border-radius:7px;font-size:11px;margin-top:5px}
 @media(max-width:800px){.sync-row{align-items:stretch}.sync-row .btn{flex:1}.unplaced{padding:13px}}
+body.embedded .topbar{position:relative;top:auto}
+body.embedded .app{min-height:0}
+body.embedded .main{max-width:none;padding:16px}
+body.embedded .sync-row a[href="admin.html"]{display:none}
+body.embedded .map-wrap{padding:12px}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body><script>if(new URLSearchParams(location.search).get("embedded")==="1")document.body.classList.add("embedded");</script>
 <div class="app">
 <header class="topbar"><div class="brand">WAREHOUSE <span>MAP</span></div><div class="search"><input id="search" placeholder="保管品を検索（例：スーツケース、小、NO.1）" autocomplete="off"><span class="icon">⌕</span><div id="results" class="results"></div></div><div class="actions"><button class="btn soft" id="bulkOpen">⇧ 一括登録</button><button class="btn primary" id="newItem">＋ 保管品を追加</button></div></header>
 <main class="main">

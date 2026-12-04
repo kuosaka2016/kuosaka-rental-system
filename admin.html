@@ -581,6 +581,11 @@
 
 
 
+        /* 倉庫MAPは管理画面のタブ内で表示する */
+        .tab-menu { flex-wrap: wrap; }
+        .warehouse-frame-wrap { background:#fff; border:1px solid #dbe3ea; border-radius:18px; overflow:hidden; }
+        #warehouse-frame { display:block; width:100%; height:1120px; border:0; background:#f5f7fa; }
+        @media(max-width:900px){#warehouse-frame{height:1250px}}
         /* --- 商品ドラッグ＆ドロップ並べ替え --- */
         .product-sort-note {
             margin: -0.25rem 0 1rem;
@@ -638,7 +643,7 @@
         <div class="tab-menu">
             <button class="tab-btn active" id="btn-reservations" onclick="switchTab('reservations', this)">📋 予約一覧・管理</button>
             <button class="tab-btn" id="btn-products" onclick="switchTab('products', this)">📦 商品一覧・新規追加</button>
-            <a class="tab-btn" id="btn-warehouse" href="warehouse.html">🗺️ 倉庫MAP・保管場所</a>
+            <button class="tab-btn" id="btn-warehouse" type="button" onclick="switchTab('warehouse', this)">🗺️ 倉庫MAP・保管場所</button>
             <a class="tab-btn" id="btn-checksheet" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=iIa-WCVmUk6A2MF_OprginCFXdmb9k9Clk49ekaTh_9UMTRPTDlJMDVLTFhUVFE4ODhEQTNDOFc0My4u&qrcode=true" target="_blank" rel="noopener noreferrer">✅ チェックシート</a>
         </div>
 
@@ -709,6 +714,12 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+        </div>
+
+        <div id="section-warehouse" class="admin-section">
+            <div class="warehouse-frame-wrap">
+                <iframe id="warehouse-frame" title="倉庫MAP・保管場所管理" data-src="warehouse.html?embedded=1" loading="lazy"></iframe>
             </div>
         </div>
 
@@ -840,7 +851,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedTab = localStorage.getItem('admin_active_tab') || 'reservations';
-            const targetBtn = savedTab === 'products' ? document.getElementById('btn-products') : document.getElementById('btn-reservations');
+            const targetBtn = document.getElementById('btn-' + (['reservations','products','warehouse'].includes(savedTab) ? savedTab : 'reservations'));
             switchTab(savedTab, targetBtn);
 
             // カレンダーの初期化
@@ -915,6 +926,10 @@
                 setTimeout(() => { if(calendar) calendar.updateSize(); }, 100);
             } else if (tabName === 'products') {
                 document.getElementById('section-products').classList.add('active');
+            } else if (tabName === 'warehouse') {
+                document.getElementById('section-warehouse').classList.add('active');
+                const frame = document.getElementById('warehouse-frame');
+                if (!frame.getAttribute('src')) frame.src = frame.dataset.src;
             }
             if (btnElement) btnElement.classList.add('active');
             localStorage.setItem('admin_active_tab', tabName);
