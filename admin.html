@@ -633,7 +633,210 @@
         }
         body.product-sorting { user-select: none; }
 
-    </style>
+    
+/* 倉庫MAP統合専用CSS */
+#section-warehouse{--blue:#1976d2;--blue2:#eaf4ff;--ink:#18212b;--muted:#6b7785;--line:#dbe3ea;--bg:#f5f7fa;--white:#fff;--rent:#5da0d6;--shadow:0 12px 35px rgba(25,42,70,.10)}
+#section-warehouse *{box-sizing:border-box}
+#section-warehouse{margin:0;font-family:"Meiryo UI",Meiryo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#section-warehouse button, #section-warehouse input, #section-warehouse select, #section-warehouse textarea{font:inherit}
+#section-warehouse .app{min-height:100vh}
+#section-warehouse .topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:20px;position:sticky;top:0;z-index:20}
+#section-warehouse .brand{font-size:20px;font-weight:800;white-space:nowrap}
+#section-warehouse .brand span{color:var(--blue)}
+#section-warehouse .search{flex:1;max-width:680px;position:relative}
+#section-warehouse .search input{width:100%;border:1px solid var(--line);background:#f8fafc;border-radius:14px;padding:13px 45px 13px 16px;outline:none}
+#section-warehouse .search input:focus{border-color:#7eb8e9;box-shadow:0 0 0 4px #e9f4ff}
+#section-warehouse .search .icon{position:absolute;right:15px;top:12px;color:#708090}
+#section-warehouse .actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+#section-warehouse .btn{border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:700}
+#section-warehouse .btn.primary{background:var(--blue);color:#fff}
+#section-warehouse .btn.soft{background:#eef3f7;color:#344250}
+#section-warehouse .btn.danger{background:#fff0f0;color:#c43b3b}
+#section-warehouse .main{padding:24px;max-width:1500px;margin:auto}
+#section-warehouse .stats{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+#section-warehouse .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 5px 20px rgba(20,40,70,.04)}
+#section-warehouse .stat small{color:var(--muted)}
+#section-warehouse .stat strong{display:block;font-size:25px;margin-top:5px}
+#section-warehouse .legend{display:flex;align-items:center;gap:16px;color:#596675;font-size:13px;margin:8px 2px 18px}
+#section-warehouse .dot{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:6px;border:1px solid #b9c3cd}
+#section-warehouse .dot.rent{background:var(--rent)}
+#section-warehouse .dot.stock{background:#fff}
+#section-warehouse .panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+#section-warehouse .panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+#section-warehouse .panel-head h2{margin:0;font-size:18px}
+#section-warehouse .hint{color:var(--muted);font-size:13px}
+#section-warehouse .map-wrap{padding:24px;overflow:auto;background:#fff}
+#section-warehouse .map{position:relative;width:1050px;min-width:1050px;height:755px;margin:0 auto;border:1px solid #e3e9ef;border-radius:18px;background:#fff;overflow:hidden}
+#section-warehouse .area-note{position:absolute;left:65px;top:76px;font-size:17px;font-weight:800;line-height:2.1}
+#section-warehouse .area-note .r{color:#0876c9}
+#section-warehouse .shelf{position:absolute;width:146px;height:82px;border:1.5px solid #ccd7e2;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:box-shadow .18s,transform .18s,border-color .18s;box-shadow:0 3px 12px rgba(20,40,70,.08);overflow:hidden;text-align:center}
+#section-warehouse .shelf.rental{background:#68a8da;border-color:#4793cc}
+#section-warehouse .shelf:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,40,70,.16);z-index:5}
+#section-warehouse .shelf:focus-visible{outline:3px solid #f5b919;outline-offset:3px}
+#section-warehouse .shelf.active{outline:4px solid #ffc928;outline-offset:2px;z-index:8}
+#section-warehouse .shelf .name{color:#17324a;font-weight:900;font-size:25px;line-height:1;margin-top:-10px}
+#section-warehouse .shelf .shelf-meta{position:absolute;left:7px;right:7px;bottom:7px;display:flex;justify-content:center;gap:6px;font-size:11px;font-weight:700;color:#33485a}
+#section-warehouse .shelf .shelf-meta span{background:rgba(255,255,255,.88);padding:3px 8px;border-radius:999px}
+#section-warehouse .shelf.stock .name{color:#334250}
+#section-warehouse #sE{left:840px;top:540px}
+#section-warehouse #sF{left:590px;top:70px}
+#section-warehouse #sG{left:590px;top:170px}
+#section-warehouse #sEA{left:345px;top:340px}
+#section-warehouse #sEB{left:345px;top:440px}
+#section-warehouse #sEC{left:345px;top:540px}
+#section-warehouse #sED{left:345px;top:640px}
+#section-warehouse #sI2{left:80px;top:340px}
+#section-warehouse #sJ2{left:80px;top:440px}
+#section-warehouse #sK2{left:80px;top:540px}
+#section-warehouse .shelf.split{width:70px;height:82px;border-radius:11px}
+#section-warehouse .shelf.split .name{font-size:16px;line-height:1.1;margin-top:-13px;overflow-wrap:anywhere;padding:0 3px}
+#section-warehouse .shelf.split .shelf-meta{left:2px;right:2px;bottom:6px;gap:2px;font-size:9px}
+#section-warehouse .shelf.split .shelf-meta span{padding:2px 4px}
+#section-warehouse #sAL{left:840px;top:70px}
+#section-warehouse #sAR{left:916px;top:70px}
+#section-warehouse #sBL{left:840px;top:170px}
+#section-warehouse #sBR{left:916px;top:170px}
+#section-warehouse #sCL{left:840px;top:340px}
+#section-warehouse #sCR{left:916px;top:340px}
+#section-warehouse #sDL{left:840px;top:440px}
+#section-warehouse #sDR{left:916px;top:440px}
+#section-warehouse #sHL{left:590px;top:340px}
+#section-warehouse #sHR{left:666px;top:340px}
+#section-warehouse #sIL{left:590px;top:440px}
+#section-warehouse #sIR{left:666px;top:440px}
+#section-warehouse #sJL{left:590px;top:540px}
+#section-warehouse #sJR{left:666px;top:540px}
+#section-warehouse #sKL{left:590px;top:640px}
+#section-warehouse #sKR{left:666px;top:640px}
+#section-warehouse .results{display:none;position:absolute;left:0;right:0;top:52px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:360px;overflow:auto;z-index:50}
+#section-warehouse .result{padding:12px 14px;border-bottom:1px solid #edf1f4;cursor:pointer}
+#section-warehouse .result:hover{background:#f2f8ff}
+#section-warehouse .result:last-child{border:0}
+#section-warehouse .result b{display:block}
+#section-warehouse .result small{color:var(--muted)}
+#section-warehouse .drawer{position:fixed;right:0;top:0;width:min(470px,94vw);height:100vh;background:#fff;box-shadow:-15px 0 45px rgba(20,40,70,.16);z-index:100;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
+#section-warehouse .drawer.open{transform:none}
+#section-warehouse .drawer-head{padding:22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+#section-warehouse .drawer-head h3{margin:0;font-size:22px}
+#section-warehouse .shelf-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+#section-warehouse .sum-card{background:#f6f9fc;border:1px solid var(--line);border-radius:12px;padding:10px}
+#section-warehouse .sum-card small{display:block;color:var(--muted);font-size:11px}
+#section-warehouse .sum-card strong{font-size:18px}
+#section-warehouse .level-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:#fff}
+#section-warehouse .level-card .loc{margin:0}
+#section-warehouse .loc-title{justify-content:space-between}
+#section-warehouse .loc-title .left{display:flex;align-items:center;gap:8px}
+#section-warehouse .level-count{font-size:12px;color:var(--muted);font-weight:700}
+#section-warehouse .close{margin-left:auto;border:0;background:#f1f4f7;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:20px}
+#section-warehouse .drawer-body{padding:20px;overflow:auto}
+#section-warehouse .loc{margin-bottom:20px}
+#section-warehouse .loc-title{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#section-warehouse .loc-title b{font-size:16px}
+#section-warehouse .badge{font-size:11px;padding:4px 8px;border-radius:999px;background:#e9f4ff;color:#0869b4;font-weight:800}
+#section-warehouse .item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:#fff;display:flex;gap:10px;align-items:flex-start}
+#section-warehouse .item .emoji{font-size:24px}
+#section-warehouse .item .meta{flex:1}
+#section-warehouse .item .meta b{display:block}
+#section-warehouse .item .meta small{color:var(--muted)}
+#section-warehouse .mini{border:0;background:#eef3f7;border-radius:8px;padding:7px 9px;cursor:pointer}
+#section-warehouse .empty{border:1px dashed #cbd5df;border-radius:12px;padding:12px;color:#8a96a3;text-align:center}
+#section-warehouse .addline{width:100%;margin-top:10px;border:1px dashed #7cb5e5;background:#f2f8ff;color:#0869b4;border-radius:12px;padding:10px;cursor:pointer;font-weight:800}
+#section-warehouse .modal-bg{position:fixed;inset:0;background:rgba(17,28,40,.42);z-index:150;display:none;align-items:center;justify-content:center;padding:20px}
+#section-warehouse .modal-bg.open{display:flex}
+#section-warehouse .modal{width:min(520px,100%);background:#fff;border-radius:20px;box-shadow:0 20px 70px rgba(0,0,0,.25);padding:22px}
+#section-warehouse .modal h3{margin:0 0 18px}
+#section-warehouse .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#section-warehouse .field.full{grid-column:1/-1}
+#section-warehouse .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+#section-warehouse .field input, #section-warehouse .field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;outline:none}
+#section-warehouse .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#section-warehouse .item .meta{cursor:pointer;min-width:0}
+#section-warehouse .item .meta:hover b{text-decoration:underline;color:#1268aa}
+#section-warehouse .item .meta:focus-visible{outline:3px solid #1976d2;border-radius:5px}
+#section-warehouse .condition{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800}
+#section-warehouse .condition.good{background:#e4f6eb;color:#166534}
+#section-warehouse .condition.replace{background:#fff0d3;color:#965a08}
+#section-warehouse .condition.dispose{background:#ffe5e5;color:#b42318}
+#section-warehouse .condition.unknown{background:#edf1f5;color:#64748b}
+#section-warehouse .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+#section-warehouse .detail-cell{padding:13px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+#section-warehouse .detail-cell small{display:block;color:var(--muted);margin-bottom:6px}
+#section-warehouse .detail-cell strong{font-size:15px}
+#section-warehouse .detail-wide{grid-column:1/-1}
+#section-warehouse .bulk-modal{width:min(960px,100%);max-height:92vh;overflow:auto}
+#section-warehouse .bulk-modal h3{margin-bottom:8px}
+#section-warehouse .bulk-guide{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+#section-warehouse .bulk-example{background:#f0f5fa;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;margin:8px 0;overflow:auto;white-space:pre;font-family:Consolas,monospace}
+#section-warehouse #bulkText{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.6;background:#fff}
+#section-warehouse .bulk-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#section-warehouse .bulk-summary{font-size:13px;color:#334250;font-weight:700}
+#section-warehouse .bulk-preview{max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+#section-warehouse .bulk-preview table{border-collapse:collapse;width:100%;font-size:12px;text-align:left;min-width:650px}
+#section-warehouse .bulk-preview th{background:#eef4fa;position:sticky;top:0;z-index:1}
+#section-warehouse .bulk-preview td, #section-warehouse .bulk-preview th{padding:9px;border-bottom:1px solid #e8edf1;vertical-align:top}
+#section-warehouse .bulk-preview tr.invalid{background:#fff0ee}
+#section-warehouse .bulk-preview tr.duplicate{background:#fff8e4}
+#section-warehouse .bulk-error{color:#bd3730;font-weight:700}
+#section-warehouse .bulk-warn{color:#8c5c00;font-weight:700}
+#section-warehouse .bulk-ok{color:#176442;font-weight:700}
+#section-warehouse .bulk-note{color:#6b7785;font-size:12px;margin:10px 0}
+#section-warehouse .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,30px);background:#1d2935;color:#fff;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:200}
+#section-warehouse .toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){#section-warehouse .topbar{height:auto;padding:12px;flex-wrap:wrap}
+#section-warehouse .brand{width:100%}
+#section-warehouse .search{order:3;max-width:none;width:100%}
+#section-warehouse .main{padding:12px}
+#section-warehouse .stats{grid-template-columns:1fr 1fr}
+#section-warehouse .map-wrap{padding:12px}
+#section-warehouse .panel-head{align-items:flex-start;gap:8px;flex-direction:column}
+#section-warehouse .actions{position:absolute;right:12px;top:12px}
+#section-warehouse .topbar .actions .btn{padding:9px 11px;font-size:12px}}
+#section-warehouse .shelf-settings{margin:0 0 18px;padding:15px;background:#f6f9fc;border:1px solid var(--line);border-radius:14px}
+#section-warehouse .shelf-settings .settings-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#section-warehouse .shelf-settings p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+#section-warehouse .shelf-settings .btn{padding:8px 12px}
+@media(max-width:520px){#section-warehouse .shelf-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+#section-warehouse .sum-card strong{font-size:14px}
+#section-warehouse .form{grid-template-columns:1fr}}
+#section-warehouse .layout-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:13px 18px;border-bottom:1px solid #e5edf3;background:#f8fafc}
+#section-warehouse .layout-toolbar .btn{font-size:13px}
+#section-warehouse .layout-toolbar .editing{background:#173f66;color:white}
+#section-warehouse .layout-help{font-size:12px;color:#64748b}
+#section-warehouse .map.editing .shelf{cursor:grab;outline:2px dashed #f59e0b;outline-offset:2px;touch-action:none}
+#section-warehouse .map.editing .shelf.selected{outline:4px solid #f59e0b;z-index:15}
+#section-warehouse .map.editing .shelf:active{cursor:grabbing}
+#section-warehouse .layout-modal .field input, #section-warehouse .layout-modal .field select{width:100%}
+#section-warehouse .layout-modal .modal-actions{flex-wrap:wrap}
+#section-warehouse .layout-modal .danger{margin-right:auto}
+#section-warehouse .sync-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:13px}
+#section-warehouse .sync-pill{display:inline-flex;align-items:center;padding:6px 11px;border-radius:100px;background:#eef2f7;color:#344054;font-weight:800}
+#section-warehouse .sync-pill.connected{background:#e7f6ec;color:#146b3a}
+#section-warehouse .sync-pill.error{background:#fff2e7;color:#9b4014}
+#section-warehouse .sync-explainer{flex:1;color:var(--muted);min-width:180px;line-height:1.5}
+#section-warehouse .linked-input-note{font-size:12px;color:var(--muted);margin-top:5px}
+#section-warehouse .unplaced{margin-top:18px;padding:18px 20px}
+#section-warehouse .unplaced h3{margin:0 0 8px;font-size:16px}
+#section-warehouse .unplaced p{font-size:12px;color:var(--muted);margin:0 0 15px}
+#section-warehouse .unplaced-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#section-warehouse .unplaced-card{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:8px;min-width:0}
+#section-warehouse .unplaced-card .info{flex:1;min-width:0}
+#section-warehouse .unplaced-card b{display:block;font-size:13px;overflow-wrap:anywhere}
+#section-warehouse .unplaced-card small{color:var(--muted);font-size:11px;display:block;margin-top:4px}
+#section-warehouse .login-modal{max-width:460px}
+#section-warehouse .login-modal p{font-size:13px;color:var(--muted);line-height:1.7}
+#section-warehouse .login-modal .field{margin-bottom:12px}
+#section-warehouse .login-modal .field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px}
+#section-warehouse #remoteLoginMsg{color:#a02c2c;font-size:13px;min-height:20px}
+#section-warehouse .unit-tag{display:inline-block;background:#e9f4ff;color:#0869b4;padding:3px 7px;border-radius:7px;font-size:11px;margin-top:5px}
+@media(max-width:800px){#section-warehouse .sync-row{align-items:stretch}
+#section-warehouse .sync-row .btn{flex:1}
+#section-warehouse .unplaced{padding:13px}}
+#section-warehouse.embedded .topbar{position:relative;top:auto}
+#section-warehouse.embedded .app{min-height:0}
+#section-warehouse.embedded .main{max-width:none;padding:16px}
+#section-warehouse.embedded .sync-row a[href="admin.html"]{display:none}
+#section-warehouse.embedded .map-wrap{padding:12px}
+</style>
 </head>
 <body>
     <div class="header">
@@ -720,9 +923,33 @@
         </div>
 
         <div id="section-warehouse" class="admin-section">
-            <div class="warehouse-frame-wrap">
-                <iframe id="warehouse-frame" title="倉庫MAP・保管場所管理" data-src="warehouse.html?embedded=1" loading="lazy"></iframe>
-            </div>
+            <!-- 倉庫MAPを直接統合（iframe / warehouse.html への依存なし） -->
+            <div class="app">
+<header class="topbar"><div class="brand">WAREHOUSE <span>MAP</span></div><div class="search"><input autocomplete="off" id="search" placeholder="保管品を検索（例：スーツケース、小、NO.1）"/><span class="icon">⌕</span><div class="results" id="results"></div></div><div class="actions"><button class="btn soft" id="bulkOpen">⇧ 一括登録</button><button class="btn primary" id="newItem">＋ 保管品を追加</button></div></header>
+<main class="main">
+<section class="stats"><div class="stat"><small>登録品数</small><strong id="totalCount">0</strong></div><div class="stat"><small>レンタル品</small><strong id="rentalCount">0</strong></div><div class="stat"><small>備品</small><strong id="stockCount">0</strong></div><div class="stat"><small>使用ロケーション</small><strong id="locationCount">0</strong></div></section>
+<div class="sync-row" id="syncRow"><span class="sync-pill" id="syncBadge">ローカルモード</span><span class="sync-explainer" id="syncDescription">テスト期間中：レンタルサイトの商品・個体番号のみ参照します。棚・保管場所・状態の変更はこのブラウザにだけ保存されます。</span><button class="btn soft" id="syncRefresh" type="button">↻ 更新</button><button class="btn soft" id="syncImport" style="display:none" type="button">ローカルデータを取り込む</button><button class="btn primary" id="syncLogin" style="display:none" type="button">管理者ログイン</button><a class="btn soft" href="admin.html" style="text-decoration:none">予約管理へ戻る</a></div><div class="legend"><span><i class="dot rent"></i>青棚：レンタル品</span><span><i class="dot stock"></i>白棚：備品</span><span>A〜D・H〜Kは左右を別々に選択できます。棚をクリックすると詳細を確認できます</span></div>
+<section class="panel"><div class="panel-head"><h2>倉庫MAP</h2><div class="hint">検索した品物の棚は黄色でハイライトされます</div></div><div class="layout-toolbar"><button class="btn soft" id="layoutToggle" type="button">✥ レイアウト編集</button><button class="btn primary" id="layoutAdd" style="display:none" type="button">＋ 棚を追加</button><button class="btn soft" id="layoutDone" style="display:none" type="button">✓ 編集を終了</button><span class="layout-help" id="layoutHelp">棚をクリックすると保管品の詳細を確認できます</span></div><div class="map-wrap"><div class="map" id="map"><div class="area-note"><div class="r">青棚：レンタル品</div><div>白棚：備品</div></div></div></div></section><section class="panel unplaced" id="unplacedPanel"><h3>📦 レンタルサイトの個体（保管場所が未設定） <span class="badge" id="unplacedCount">0</span></h3><p>レンタルサイトで登録された個体番号を自動取得します。「配置する」で棚と段を指定できます。商品名・個体番号はレンタルサイトの情報を参照します。</p><div class="unplaced-items" id="unplacedItems"><span class="hint">レンタルサイトの商品情報を読み込んでいます。</span></div></section>
+</main></div><aside class="drawer" id="drawer"><div class="drawer-head"><div><small style="color:#6b7785">SHELF</small><h3 id="drawerTitle">A棚</h3></div><button class="close" id="closeDrawer">×</button></div><div class="drawer-body" id="drawerBody"></div></aside><div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle">保管品を追加</h3><div class="form"><div class="field full"><label>品名</label><input id="fName" placeholder="例：スーツケース（小）"/></div><div class="field"><label>管理NO.</label><input id="fNo" placeholder="例：1"/></div><div class="field"><label>区分</label><select id="fType"><option value="レンタル品">レンタル品</option><option value="備品">備品</option></select></div><div class="field"><label>棚</label><select id="fShelf"></select></div><div class="field"><label>段番号</label><select id="fLevel"></select></div><div class="field"><label for="fDate">登録日</label><input id="fDate" type="date"/></div><div class="field"><label for="fStatus">状態</label><select id="fStatus"><option value="良">良</option><option value="交換">交換</option><option value="廃棄">廃棄</option><option value="">未設定</option></select></div><div class="field full" id="rentalProductField"><label for="fRentalProduct">レンタルサイトの商品を選択</label><select id="fRentalProduct"><option value="">商品を選択してください</option></select></div><div class="field full" id="linkedUnitField"><label for="fLinkedUnit">個体番号（NO.1、NO.2など）を選択</label><select id="fLinkedUnit"><option value="">先に商品を選択してください</option></select><div class="linked-input-note" id="rentalSelectionHint">登録済みの商品と個体番号を選択します。同じ個体の重複配置はできません。</div></div><div class="field full"><label>備考</label><input id="fNote" placeholder="任意"/></div></div><div class="modal-actions"><button class="btn soft" id="cancelModal">キャンセル</button><button class="btn danger" id="deleteBtn" style="display:none">削除</button><button class="btn primary" id="saveBtn">保存</button></div></div></div><div aria-labelledby="detailTitle" aria-modal="true" class="modal-bg" id="detailBg" role="dialog"><div class="modal"><h3 id="detailTitle">保管品の詳細</h3><div class="detail-grid" id="detailContent"></div><div class="modal-actions"><button class="btn soft" id="detailClose" type="button">閉じる</button><button class="btn primary" id="detailEdit" type="button">この品物を編集</button></div></div></div><div aria-labelledby="bulkTitle" aria-modal="true" class="modal-bg" id="bulkBg" role="dialog">
+<div class="modal bulk-modal">
+<h3 id="bulkTitle">保管品を一括登録</h3>
+<p class="bulk-guide">Excelから表をコピーしてそのまま貼り付けできます。1行につき1点（例：スーツケース（小）NO.1とNO.2は別行）。<b>既存データは消さずに追加</b>します。</p>
+<div class="bulk-example">棚	段	品名	管理NO	備考
+A	1	スーツケース（小）	1	
+A	1	スーツケース（小）	2	
+B	3	スーツケース（大）	1	</div>
+<label for="bulkText" style="font-size:13px;font-weight:800">貼り付ける一覧（タブ区切り／CSV対応）</label>
+<textarea id="bulkText" placeholder="棚　段　品名　管理NO　備考
+A　1　スーツケース（小）　1" spellcheck="false"></textarea>
+<div class="bulk-tools"><button class="btn soft" id="bulkExample" type="button">入力例をセット</button><button class="btn primary" id="bulkPreviewBtn" type="button">登録内容を確認</button><span aria-live="polite" class="bulk-summary" id="bulkSummary"></span></div>
+<div class="bulk-preview" id="bulkPreview" style="display:none"></div>
+<p class="bulk-note">列は「棚・段・品名・管理NO・備考・区分」の順（備考と区分は省略可）。先頭の見出し行はあってもなくてもOK。区分は省略時、棚の色に合わせて自動設定します。完全に同じ品名・管理NO・棚・段は重複として除外します。</p>
+<div class="modal-actions"><button class="btn soft" id="bulkCancel" type="button">閉じる</button><button class="btn primary" disabled="" id="bulkCommit" type="button">0件を一括登録</button></div>
+</div>
+</div><div aria-labelledby="shelfEditTitle" aria-modal="true" class="modal-bg" id="shelfEditBg" role="dialog"><div class="modal">
+<h3 id="shelfEditTitle">棚の設定</h3><p style="color:#6b7785;font-size:13px">棚の表示名と区分を変更できます。棚コードは保管場所との紐付けを守るため変更しません。</p>
+<div class="form"><div class="field"><label>棚コード（固定）</label><input disabled="" id="shelfCode"/></div><div class="field"><label>棚の表示名</label><input id="shelfLabel" maxlength="30" placeholder="例：スーツケース棚"/></div><div class="field full"><label>棚の区分</label><select id="shelfType"><option value="レンタル品">レンタル品（青）</option><option value="備品">備品（白）</option></select></div></div>
+<div class="modal-actions"><button class="btn soft" id="shelfEditCancel">キャンセル</button><button class="btn primary" id="shelfEditSave">変更を保存</button></div></div></div><div aria-labelledby="layoutTitle" aria-modal="true" class="modal-bg" id="layoutBg" role="dialog"><div class="modal layout-modal"><h3 id="layoutTitle">棚のレイアウト設定</h3><p class="bulk-guide">棚を追加・分割・移動できます。棚コードは自由に変更できます。登録済みの保管品の場所も自動で引き継ぎます。</p><div class="form"><div class="field"><label for="layoutCode">棚コード</label><input id="layoutCode" maxlength="24" placeholder="例：L"/></div><div class="field"><label for="layoutLabel">表示名</label><input id="layoutLabel" maxlength="30" placeholder="例：スーツケース棚"/></div><div class="field"><label for="layoutType">区分</label><select id="layoutType"><option>レンタル品</option><option>備品</option></select></div><div class="field"><label for="layoutLevels">段数</label><input id="layoutLevels" max="20" min="1" type="number" value="4"/></div><div class="field"><label for="layoutX">左からの位置（px）</label><input id="layoutX" max="1000" min="0" type="number"/></div><div class="field"><label for="layoutY">上からの位置（px）</label><input id="layoutY" max="720" min="0" type="number"/></div><div class="field"><label for="layoutW">幅（px）</label><input id="layoutW" max="500" min="45" type="number"/></div><div class="field"><label for="layoutH">高さ（px）</label><input id="layoutH" max="300" min="45" type="number"/></div></div><p id="layoutError" role="alert" style="color:#b42318;font-size:13px"></p><div class="modal-actions"><button class="btn danger" id="layoutDelete" type="button">棚を削除</button><button class="btn soft" id="layoutSplitH" type="button">左右に分割</button><button class="btn soft" id="layoutSplitV" type="button">上下に分割</button><button class="btn soft" id="layoutCancel" type="button">閉じる</button><button class="btn primary" id="layoutSave" type="button">保存</button></div></div></div><div aria-labelledby="remoteLoginTitle" aria-modal="true" class="modal-bg" id="remoteLoginBg" role="dialog"><div class="modal login-modal"><h3 id="remoteLoginTitle">倉庫MAPにログイン</h3><p>Supabase Authenticationに登録された管理者アカウントでログインします。公開ページに管理権限を与えないため、書き込みは管理者だけに制限します。</p><form id="remoteLoginForm"><div class="field"><label for="remoteEmail">メールアドレス</label><input autocomplete="username" id="remoteEmail" required="" type="email"/></div><div class="field"><label for="remotePassword">パスワード</label><input autocomplete="current-password" id="remotePassword" required="" type="password"/></div><div aria-live="polite" id="remoteLoginMsg"></div><div class="modal-actions"><button class="btn soft" id="remoteLoginCancel" type="button">閉じる</button><button class="btn primary" id="remoteLoginSubmit" type="submit">ログイン</button></div></form></div></div><div class="toast" id="toast">保存しました</div>
         </div>
 
         <div id="section-products" class="admin-section">
@@ -932,8 +1159,7 @@
                 document.getElementById('section-products').classList.add('active');
             } else if (tabName === 'warehouse') {
                 document.getElementById('section-warehouse').classList.add('active');
-                const frame = document.getElementById('warehouse-frame');
-                if (!frame.getAttribute('src')) frame.src = frame.dataset.src;
+
             }
             if (btnElement) btnElement.classList.add('active');
             localStorage.setItem('admin_active_tab', tabName);
@@ -1726,5 +1952,545 @@
             }
         });
     </script>
+
+<script>
+(function warehouseApp(){
+
+const shelfDefs={
+ A:{levels:[1,2,3,4,5],type:'レンタル品'},B:{levels:[1,2,3,4,5],type:'レンタル品'},C:{levels:[1,2,3,4],type:'レンタル品'},D:{levels:[1,2,3,4],type:'レンタル品'},E:{levels:[1,2,3,4],type:'レンタル品'},F:{levels:[1,2,3,4,5],type:'レンタル品'},G:{levels:[1,2,3,4,5],type:'レンタル品'},H:{levels:[1,2,3,4],type:'レンタル品'},I:{levels:[1,2,3,4],type:'備品'},J:{levels:[1,2,3,4],type:'備品'},K:{levels:[1,2,3,4],type:'備品'},'E-A':{levels:[1,2,3,4],type:'備品'},'E-B':{levels:[1,2,3,4],type:'備品'},'E-C':{levels:[1,2,3,4],type:'備品'},'E-D':{levels:[1,2,3,4],type:'備品'},'I-左':{levels:[1,2,3,4],type:'備品'},'J-左':{levels:[1,2,3,4],type:'備品'},'K-左':{levels:[1,2,3,4],type:'備品'}
+};
+// A-D / H-K are two independently managed halves of the same original footprint.
+const splitBases=['A','B','C','D','H','I','J','K'];
+for(const base of splitBases){
+ const def=shelfDefs[base];
+ shelfDefs[base+'-左側']={levels:[...def.levels],type:def.type};
+ shelfDefs[base+'-右側']={levels:[...def.levels],type:def.type};
+ delete shelfDefs[base];
+}
+const shelfSettingsKey='warehouseShelfSettingsV1';
+let storedShelfSettings={};try{storedShelfSettings=JSON.parse(localStorage.getItem(shelfSettingsKey)||'{}')||{}}catch(e){}
+function shelfLabel(code){return shelfDefs[code].label||code}
+Object.keys(shelfDefs).forEach(code=>{let setting=storedShelfSettings[code];if(setting&&typeof setting==='object'){
+ if(typeof setting.label==='string')shelfDefs[code].label=setting.label.slice(0,30);
+ if(['レンタル品','備品'].includes(setting.type))shelfDefs[code].type=setting.type;
+}});
+for(const base of splitBases){
+ const old=storedShelfSettings[base];
+ if(old){for(const suffix of ['左側','右側']){
+  const d=shelfDefs[base+'-'+suffix];
+  if(typeof old.label==='string')d.label=(old.label.slice(0,24)+' '+(suffix==='左側'?'左':'右')).slice(0,30);
+  if(['レンタル品','備品'].includes(old.type))d.type=old.type;
+ }}
+}
+function persistShelfSettings(){let out={};Object.entries(shelfDefs).forEach(([code,d])=>out[code]={label:d.label||'',type:d.type});localStorage.setItem(shelfSettingsKey,JSON.stringify(out))}
+const idMap={A:'sA',B:'sB',C:'sC',D:'sD',E:'sE',F:'sF',G:'sG',H:'sH',I:'sI',J:'sJ',K:'sK','E-A':'sEA','E-B':'sEB','E-C':'sEC','E-D':'sED','I-左':'sI2','J-左':'sJ2','K-左':'sK2'};
+idMap['A-左側']='sAL';
+idMap['A-右側']='sAR';
+idMap['B-左側']='sBL';
+idMap['B-右側']='sBR';
+idMap['C-左側']='sCL';
+idMap['C-右側']='sCR';
+idMap['D-左側']='sDL';
+idMap['D-右側']='sDR';
+idMap['H-左側']='sHL';
+idMap['H-右側']='sHR';
+idMap['I-左側']='sIL';
+idMap['I-右側']='sIR';
+idMap['J-左側']='sJL';
+idMap['J-右側']='sJR';
+idMap['K-左側']='sKL';
+idMap['K-右側']='sKR';
+const sample=[
+{id:1,name:'スーツケース（小）',no:'1',type:'レンタル品',shelf:'A',level:1,note:''},{id:2,name:'スーツケース（小）',no:'2',type:'レンタル品',shelf:'A',level:1,note:''},{id:3,name:'スーツケース（中）',no:'1',type:'レンタル品',shelf:'A',level:2,note:''},{id:4,name:'スーツケース（大）',no:'1',type:'レンタル品',shelf:'B',level:3,note:''},{id:5,name:'キャリーカート',no:'1',type:'レンタル品',shelf:'H',level:2,note:''},{id:6,name:'養生テープ',no:'',type:'備品',shelf:'I',level:1,note:'予備在庫'},{id:7,name:'軍手',no:'',type:'備品',shelf:'J',level:2,note:''}
+];
+let items=JSON.parse(localStorage.getItem('warehouseItems')||'null')||[];// Migrate existing unsplit entries to the left half once; they remain editable.
+let didMigrate=false;
+items.forEach(item=>{if(splitBases.includes(item.shelf)){item.shelf=item.shelf+'-左側';didMigrate=true;}});
+if(didMigrate)localStorage.setItem('warehouseItems',JSON.stringify(items));
+let editingId=null;let currentShelf=null;
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function save(){localStorage.setItem('warehouseItems',JSON.stringify(items));renderAll();toast('保存しました')}
+function displayName(i){return i.name+(i.no?` NO.${i.no}`:'')}
+function renderMap(){const map=$('#map');map.querySelectorAll('.shelf').forEach(e=>e.remove());Object.entries(shelfDefs).forEach(([name,d])=>{let e=document.createElement('div');let count=items.filter(i=>i.shelf===name).length;e.className='shelf '+(name.endsWith('-左側')||name.endsWith('-右側')?'split ':'')+(d.type==='レンタル品'?'rental':'stock');e.id=idMap[name];e.dataset.shelf=name;let lab=document.createElement('div');lab.className='name';lab.textContent=d.label|| (name.endsWith('-左側')||name.endsWith('-右側')?name[0]+'・'+(name.endsWith('左側')?'左':'右'):(name.includes('-')?name.split('-').pop():name));e.appendChild(lab);let meta=document.createElement('div');meta.className='shelf-meta';meta.innerHTML=`<span>${d.levels.length}段</span><span>${count}点</span>`;e.appendChild(meta);e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',`${shelfLabel(name)}（${name}）の詳細を表示`);e.onclick=()=>openShelf(name);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openShelf(name)}};map.appendChild(e)})}
+function renderStats(){$('#totalCount').textContent=items.length;$('#rentalCount').textContent=items.filter(i=>i.type==='レンタル品').length;$('#stockCount').textContent=items.filter(i=>i.type==='備品').length;$('#locationCount').textContent=new Set(items.map(i=>`${i.shelf}-${i.level}`)).size}
+function renderAll(){renderMap();renderStats();if(currentShelf)renderDrawer(currentShelf)}
+function openShelf(name){currentShelf=name;document.querySelectorAll('.shelf').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#map .shelf').forEach(e=>{if(e.dataset.shelf===name)e.classList.add('active')});$('#drawer').classList.add('open');renderDrawer(name)}
+function renderDrawer(name){$('#drawerTitle').textContent=`${esc(shelfLabel(name))} の詳細`; let d=shelfDefs[name];let shelfItems=items.filter(i=>i.shelf===name);let used=new Set(shelfItems.map(i=>+i.level)).size;let html=`<div class="shelf-settings"><div class="settings-head"><div><b>棚コード：${esc(name)}</b><p>表示名：${esc(shelfLabel(name))}</p></div><button type="button" class="btn soft" id="editShelfBtn">棚名・区分を変更</button></div></div><div class="shelf-summary"><div class="sum-card"><small>区分</small><strong>${d.type}</strong></div><div class="sum-card"><small>登録品</small><strong>${shelfItems.length}点</strong></div><div class="sum-card"><small>使用段</small><strong>${used}/${d.levels.length}</strong></div></div>`;d.levels.forEach(level=>{let list=items.filter(i=>i.shelf===name&&+i.level===+level);html+=`<section class="level-card"><div class="loc"><div class="loc-title"><div class="left"><b>${name}-${level}段</b><span class="badge">${d.type}</span></div><span class="level-count">${list.length?list.length+'点':'空き'}</span></div>`;if(!list.length)html+='<div class="empty">この段にはまだ何も登録されていません</div>';list.forEach(i=>html+=`<div class="item"><div class="emoji">${i.type==='レンタル品'?'🧳':'📦'}</div><div class="meta" role="button" tabindex="0" data-detail-id="${i.id}" aria-label="${esc(displayName(i))}の詳細を表示"><b>${esc(displayName(i))}</b><small>保管場所：${esc(name)}-${level} ／ 状態：${esc(i.status||'未設定')}</small></div><button class="mini" onclick="warehouseEditItem(${i.id})">編集</button></div>`);html+=`<button class="addline" onclick="warehouseNewAt('${name}',${level})">＋ この段に保管品を追加</button></div></section>`});$('#drawerBody').innerHTML=html;$('#editShelfBtn').onclick=()=>openShelfSettings(name);$('#drawerBody').querySelectorAll('[data-detail-id]').forEach(el=>{const show=()=>showItemDetail(Number(el.dataset.detailId));el.addEventListener('click',show);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})})}
+let editingShelfCode=null;
+function openShelfSettings(code){editingShelfCode=code;$('#shelfCode').value=code;$('#shelfLabel').value=shelfDefs[code].label||'';$('#shelfType').value=shelfDefs[code].type;$('#shelfEditBg').classList.add('open');$('#shelfLabel').focus()}
+function closeShelfSettings(){$('#shelfEditBg').classList.remove('open');editingShelfCode=null}
+$('#shelfEditCancel').onclick=closeShelfSettings;
+$('#shelfEditBg').onclick=e=>{if(e.target===$('#shelfEditBg'))closeShelfSettings()};
+$('#shelfEditSave').onclick=()=>{if(!editingShelfCode)return;let label=$('#shelfLabel').value.trim();if(label.length>30){alert('棚名は30文字以内にしてください');return}let type=$('#shelfType').value;
+ if(!['レンタル品','備品'].includes(type))return;
+ shelfDefs[editingShelfCode].label=label;shelfDefs[editingShelfCode].type=type;
+ persistShelfSettings();renderAll();if(currentShelf)openShelf(currentShelf);closeShelfSettings();toast('棚の設定を保存しました')};
+function fillShelves(){let s=$('#fShelf');s.innerHTML=Object.keys(shelfDefs).map(x=>`<option value="${esc(x)}">${esc(x)}：${esc(shelfLabel(x))}</option>`).join('');s.onchange=fillLevels;fillLevels()}
+function fillLevels(){let shelf=$('#fShelf').value||Object.keys(shelfDefs)[0];$('#fLevel').innerHTML=shelfDefs[shelf].levels.map(x=>`<option value="${x}">${x}</option>`).join('');$('#fType').value=shelfDefs[shelf].type}
+function openModal(data=null){editingId=data?.id??null;$('#modalTitle').textContent=data?.id?'保管品を編集':'保管品を追加';fillShelves();$('#fName').value=data?.name||'';$('#fNo').value=data?.no||'';$('#fShelf').value=data?.shelf||currentShelf||Object.keys(shelfDefs)[0];fillLevels();$('#fLevel').value=data?.level||1;$('#fType').value=data?.type||shelfDefs[$('#fShelf').value].type;$('#fNote').value=data?.note||'';$('#fDate').value=data?.registeredDate??(data?.id?'':new Date().toLocaleDateString('sv-SE'));$('#fStatus').value=data?.status??(data?.id?'':'良');$('#deleteBtn').style.display=data?'inline-block':'none';$('#modalBg').classList.add('open');setTimeout(()=>$('#fName').focus(),50)}
+function closeModal(){$('#modalBg').classList.remove('open')}
+function newAt(shelf,level){openModal({shelf,level,type:shelfDefs[shelf].type})}
+function editItem(id){openModal(items.find(i=>i.id===id))}
+window.warehouseNewAt=newAt;window.warehouseEditItem=editItem;
+let detailItemId=null;
+function conditionClass(status){return status==='良'?'good':status==='交換'?'replace':status==='廃棄'?'dispose':'unknown'}
+function showItemDetail(id){const i=items.find(x=>x.id===id);if(!i)return;detailItemId=id;$('#detailTitle').textContent=displayName(i);const field=(label,value,wide=false)=>`<div class="detail-cell ${wide?'detail-wide':''}"><small>${label}</small><strong>${esc(value||'未設定')}</strong></div>`;$('#detailContent').innerHTML=field('品名',i.name,true)+field('管理NO.',i.no||'なし')+field('区分',i.type)+field('保管場所',`${shelfLabel(i.shelf)} / ${i.level}段`)+field('登録日',i.registeredDate||'未登録')+`<div class="detail-cell"><small>状態</small><span class="condition ${conditionClass(i.status)}">${esc(i.status||'未設定')}</span></div>`+field('備考',i.note||'なし',true);$('#detailBg').classList.add('open')}
+function closeDetail(){$('#detailBg').classList.remove('open');detailItemId=null}
+$('#detailClose').onclick=closeDetail;$('#detailBg').onclick=e=>{if(e.target===$('#detailBg'))closeDetail()};$('#detailEdit').onclick=()=>{let i=items.find(x=>x.id===detailItemId);closeDetail();if(i)editItem(i.id)};
+
+$('#saveBtn').onclick=()=>{let name=$('#fName').value.trim();if(!name){alert('品名を入力してください');return}let obj={id:editingId||Date.now(),name,no:$('#fNo').value.trim(),type:$('#fType').value,shelf:$('#fShelf').value,level:+$('#fLevel').value,note:$('#fNote').value.trim(),registeredDate:$('#fDate').value,status:$('#fStatus').value};if(editingId){items=items.map(i=>i.id===editingId?obj:i)}else items.push(obj);save();closeModal()};
+$('#deleteBtn').onclick=()=>{if(editingId&&confirm('この保管品を削除しますか？')){items=items.filter(i=>i.id!==editingId);save();closeModal()}};
+$('#newItem').onclick=()=>openModal();$('#cancelModal').onclick=closeModal;$('#closeDrawer').onclick=()=>{$('#drawer').classList.remove('open');document.querySelectorAll('.shelf').forEach(x=>x.classList.remove('active'));currentShelf=null};
+$('#modalBg').onclick=e=>{if(e.target===$('#modalBg'))closeModal()};
+const search=$('#search'),results=$('#results');search.oninput=()=>{let q=search.value.trim().toLowerCase();if(!q){results.style.display='none';return}let found=items.filter(i=>(displayName(i)+' '+i.shelf+'-'+i.level+' '+i.note).toLowerCase().includes(q));results.innerHTML=found.length?found.map(i=>`<div class="result" data-id="${i.id}"><b>${esc(displayName(i))}</b><small>保管場所：${esc(i.shelf)}-${i.level} ／ ${esc(i.type)}</small></div>`).join(''):'<div class="result"><small>該当する保管品がありません</small></div>';results.style.display='block';results.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{let i=items.find(x=>x.id==e.dataset.id);results.style.display='none';search.value=displayName(i);openShelf(i.shelf);setTimeout(()=>document.querySelector('#map .shelf[data-shelf=\"'+CSS.escape(i.shelf)+'\"]')?.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}),50)})};
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))results.style.display='none'});
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1400)}
+
+/* 一括登録：Excel貼り付けのTSVと通常CSVを解析 */
+const bulkBg=$('#bulkBg'),bulkText=$('#bulkText'),bulkPreviewBox=$('#bulkPreview'),bulkSummary=$('#bulkSummary'),bulkCommit=$('#bulkCommit');
+let bulkRows=[];let bulkReady=[];let bulkSource='';
+const exampleBulk='棚\t段\t品名\t管理NO\t備考\nA\t1\tスーツケース（小）\t1\t\nA\t1\tスーツケース（小）\t2\t\nB\t3\tスーツケース（大）\t1\t';
+function parseDelimited(text,delimiter){
+  let output=[],row=[],cell='',quote=false;
+  text=text.replace(/\r\n?/g,'\n').replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++){
+    let c=text[i];
+    if(c==='"') { if(quote&&text[i+1]==='"'){cell+='"';i++}else if(!cell||quote){quote=!quote}else{cell+=c} }
+    else if(c===delimiter&&!quote){row.push(cell);cell=''}
+    else if(c==='\n'&&!quote){row.push(cell);output.push(row);row=[];cell=''}
+    else cell+=c;
+  }
+  row.push(cell);output.push(row);
+  if(quote)throw Error('引用符（"）の閉じ忘れがあります');
+  return output.filter(r=>r.some(x=>x.trim()));
+}
+function norm(v){return String(v??'').trim().replace(/\s+/g,'').toLowerCase()}
+function itemKey(i){return [i.shelf,String(i.level),norm(i.name),norm(i.no)].join('|')}
+function parseBulk(){
+  const text=bulkText.value.trim();if(!text)return [];
+  const lines=parseDelimited(text,text.includes('\t')?'\t':',');
+  if(lines.length>2001)throw Error('一度に登録できるのは最大2000行です');
+  let first=lines[0].map(v=>norm(v));
+  const aliases={shelf:['棚','棚名','保管棚'],level:['段','段番号','段数'],name:['品名','保管品','商品名','物品名','名称'],no:['管理no','管理no.','no','no.','番号','管理番号'],note:['備考','メモ'],type:['区分','種類']};
+  let indices={};for(const [key,terms] of Object.entries(aliases))indices[key]=first.findIndex(v=>terms.includes(v));
+  let hasHeader=['shelf','level','name'].every(k=>indices[k]>=0);
+  if(!hasHeader){indices={shelf:0,level:1,name:2,no:3,note:4,type:5}}
+  let rows=hasHeader?lines.slice(1):lines;
+  const existing=new Set(items.map(itemKey));const seen=new Set();
+  return rows.map((cols,i)=>{
+    const val=k=>indices[k]>=0?(cols[indices[k]]||'').trim():'';
+    let obj={registeredDate:new Date().toLocaleDateString('sv-SE'),status:'良',name:val('name'),no:val('no').replace(/^NO\.?\s*/i,''),shelf:val('shelf').toUpperCase().replace(/－/g,'-'),level:Number(val('level').replace(/段$/,'')),note:val('note'),type:val('type')};
+    if(!obj.type&&shelfDefs[obj.shelf])obj.type=shelfDefs[obj.shelf].type;
+    let errors=[];
+    if(!shelfDefs[obj.shelf])errors.push('棚名が不正');
+    else if(!shelfDefs[obj.shelf].levels.includes(obj.level))errors.push('段番号が不正');
+    if(!obj.name)errors.push('品名が空欄');
+    if(obj.name.length>200||obj.no.length>100||obj.note.length>500)errors.push('文字数が長すぎます');
+    if(obj.type!=='レンタル品'&&obj.type!=='備品')errors.push('区分が不正');
+    let key=itemKey(obj),dup=existing.has(key)||seen.has(key);
+    if(!errors.length)seen.add(key);
+    return {obj,line:i+1+(hasHeader?1:0),errors,duplicate:dup&&!errors.length};
+  });
+}
+function clearBulkPreview(){bulkReady=[];bulkSource='';bulkPreviewBox.style.display='none';bulkPreviewBox.innerHTML='';bulkSummary.textContent='';bulkCommit.disabled=true;bulkCommit.textContent='0件を一括登録'}
+function openBulk(){clearBulkPreview();bulkBg.classList.add('open');bulkText.focus()}
+function closeBulk(){bulkBg.classList.remove('open')}
+$('#bulkOpen').addEventListener('click',openBulk);
+$('#bulkCancel').addEventListener('click',closeBulk);
+bulkBg.addEventListener('click',e=>{if(e.target===bulkBg)closeBulk()});
+$('#bulkExample').addEventListener('click',()=>{bulkText.value=exampleBulk;clearBulkPreview();bulkText.focus()});
+bulkText.addEventListener('input',clearBulkPreview);
+$('#bulkPreviewBtn').addEventListener('click',()=>{
+  try{
+    bulkRows=parseBulk();bulkReady=bulkRows.filter(r=>!r.errors.length&&!r.duplicate);bulkSource=bulkText.value;
+    let fail=bulkRows.filter(r=>r.errors.length).length,duplicates=bulkRows.filter(r=>r.duplicate).length;
+    bulkSummary.textContent=`追加 ${bulkReady.length}件 ／ 重複 ${duplicates}件 ／ エラー ${fail}件`;
+    bulkCommit.textContent=`${bulkReady.length}件を一括登録`;bulkCommit.disabled=!bulkReady.length||!!fail;
+    if(!bulkRows.length){bulkSummary.textContent='入力内容がありません';return}
+    let html='<table><thead><tr><th>行</th><th>棚</th><th>段</th><th>品名</th><th>管理NO</th><th>備考</th><th>判定</th></tr></thead><tbody>';
+    bulkRows.forEach(r=>{let x=r.obj,status=r.errors.length?`<span class="bulk-error">${esc(r.errors.join('、'))}</span>`:r.duplicate?'<span class="bulk-warn">重複・除外</span>':'<span class="bulk-ok">追加OK</span>';
+      html+=`<tr class="${r.errors.length?'invalid':r.duplicate?'duplicate':''}"><td>${r.line}</td><td>${esc(x.shelf)}</td><td>${Number.isFinite(x.level)?x.level:'?'}</td><td>${esc(x.name)}</td><td>${esc(x.no)}</td><td>${esc(x.note)}</td><td>${status}</td></tr>`;
+    });
+    bulkPreviewBox.innerHTML=html+'</tbody></table>';bulkPreviewBox.style.display='block';
+  }catch(err){clearBulkPreview();bulkSummary.textContent='エラー：'+err.message}
+});
+$('#bulkCommit').addEventListener('click',()=>{
+  if(bulkCommit.disabled||!bulkReady.length||bulkSource!==bulkText.value)return;
+  // プレビュー後にデータが変わった場合も既存重複を再確認
+  const keys=new Set(items.map(itemKey));let added=[];
+  for(const row of bulkReady){if(!keys.has(itemKey(row.obj))){added.push({...row.obj});keys.add(itemKey(row.obj))}}
+  let next=Date.now();const usedIds=new Set(items.map(x=>x.id));
+  for(const obj of added){while(usedIds.has(next))next++;obj.id=next++;usedIds.add(obj.id)}
+  try{localStorage.setItem('warehouseItems',JSON.stringify(items.concat(added)))}catch(e){alert('保存に失敗しました。ブラウザの保存容量を確認してください。');return}
+  items.push(...added);renderAll();closeBulk();bulkText.value='';toast(`${added.length}件を一括登録しました`)
+});
+
+// Layout editor: original map positions become editable coordinates.
+const layoutKey='warehouseCustomLayoutV1';
+const originalPositions={
+ 'E':[840,540,146,82],'F':[590,70,146,82],'G':[590,170,146,82],
+ 'E-A':[345,340,146,82],'E-B':[345,440,146,82],'E-C':[345,540,146,82],'E-D':[345,640,146,82],
+ 'I-左':[80,340,146,82],'J-左':[80,440,146,82],'K-左':[80,540,146,82]
+};
+for(const [base,x,y] of [['A',840,70],['B',840,170],['C',840,340],['D',840,440],['H',590,340],['I',590,440],['J',590,540],['K',590,640]]){
+ originalPositions[base+'-左側']=[x,y,70,82];originalPositions[base+'-右側']=[x+76,y,70,82];
+}
+let layout={};
+try{let saved=JSON.parse(localStorage.getItem(layoutKey)||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved))layout=saved}catch(e){}
+// Stored layout is authoritative: shelves removed from the map stay removed.
+if(Object.keys(layout).length){
+ for(const code of Object.keys(shelfDefs))if(!layout[code])delete shelfDefs[code];
+ for(const [code,d] of Object.entries(layout)){
+  if(!/^[A-Za-z0-9ぁ-んァ-ヶ一-龠ー・_ -]{1,24}$/.test(code)||!d||typeof d!=='object')continue;
+  shelfDefs[code]={levels:Array.from({length:Math.max(1,Math.min(20,Number(d.count)||4))},(_,i)=>i+1),type:d.type==='備品'?'備品':'レンタル品',label:String(d.label||'').slice(0,30)};
+ }
+}
+function coords(code){let a=layout[code];let p=originalPositions[code]||[50,50,146,82];return {x:Number.isFinite(+a?.x)?+a.x:p[0],y:Number.isFinite(+a?.y)?+a.y:p[1],w:Number.isFinite(+a?.w)?+a.w:p[2],h:Number.isFinite(+a?.h)?+a.h:p[3]}}
+function saveLayout(){let out={};for(const [code,d] of Object.entries(shelfDefs)){let c=coords(code);out[code]={...c,count:d.levels.length,type:d.type,label:d.label||''}}layout=out;localStorage.setItem(layoutKey,JSON.stringify(layout));persistShelfSettings()}
+let layoutEditing=false,layoutTarget=null;
+const oldRenderMap=renderMap;
+renderMap=function(){oldRenderMap();document.querySelectorAll('#map .shelf').forEach(e=>{
+ const code=e.dataset.shelf,c=coords(code);e.style.left=c.x+'px';e.style.top=c.y+'px';e.style.width=c.w+'px';e.style.height=c.h+'px';e.classList.remove('split');
+ e.onclick=()=>layoutEditing?openLayout(code):openShelf(code);
+ e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();layoutEditing?openLayout(code):openShelf(code)}};
+ if(layoutEditing)attachDrag(e,code);
+});$('#map').classList.toggle('editing',layoutEditing)};
+function setLayoutMode(on){layoutEditing=on;$('#layoutToggle').classList.toggle('editing',on);$('#layoutToggle').textContent=on?'✥ 編集モード中':'✥ レイアウト編集';$('#layoutAdd').style.display=on?'inline-block':'none';$('#layoutDone').style.display=on?'inline-block':'none';$('#layoutHelp').textContent=on?'棚をドラッグして移動、クリックでサイズ変更・分割・削除。位置の数値入力もできます。':'棚をクリックすると保管品の詳細を確認できます';$('#drawer').classList.remove('open');currentShelf=null;renderAll()}
+$('#layoutToggle').onclick=()=>setLayoutMode(!layoutEditing);$('#layoutDone').onclick=()=>setLayoutMode(false);$('#layoutAdd').onclick=()=>openLayout(null);
+function openLayout(code){layoutTarget=code;let d=code?shelfDefs[code]:null,c=code?coords(code):{x:50,y:50,w:146,h:82};$('#layoutTitle').textContent=code?'棚を編集：'+code:'新しい棚を追加';$('#layoutCode').value=code||'';$('#layoutCode').disabled=false;$('#layoutLabel').value=d?.label||'';$('#layoutType').value=d?.type||'備品';$('#layoutLevels').value=d?.levels.length||4;for(const [k,v] of Object.entries(c))$('#layout'+k.toUpperCase()).value=v;$('#layoutDelete').style.display=code?'inline-block':'none';$('#layoutSplitH').style.display=code?'inline-block':'none';$('#layoutSplitV').style.display=code?'inline-block':'none';$('#layoutError').textContent='';$('#layoutBg').classList.add('open')}
+function closeLayout(){$('#layoutBg').classList.remove('open')}
+$('#layoutCancel').onclick=closeLayout;$('#layoutBg').onclick=e=>{if(e.target===$('#layoutBg'))closeLayout()};
+function readLayout(){let code=$('#layoutCode').value.trim();let count=Number($('#layoutLevels').value);let x=Number($('#layoutX').value),y=Number($('#layoutY').value),w=Number($('#layoutW').value),h=Number($('#layoutH').value);if(!/^[^\s<>"'`]{1,24}$/.test(code))throw Error('棚コードは1～24文字で入力してください（空白や記号の一部は不可）。');if(shelfDefs[code]&&code!==layoutTarget)throw Error('この棚コードはすでに使われています。別のコードを入力してください。');if(!Number.isInteger(count)||count<1||count>20)throw Error('段数は1～20で入力してください。');if([x,y,w,h].some(v=>!Number.isFinite(v))||x<0||y<0||w<45||h<45||x+w>1050||y+h>755)throw Error('位置やサイズがMAPの範囲外です。');if(layoutTarget&&items.some(i=>i.shelf===layoutTarget&&Number(i.level)>count))throw Error('保管品がある段を削除できません。先に品物を移動してください。');return {code,count,x,y,w,h,label:$('#layoutLabel').value.trim().slice(0,30),type:$('#layoutType').value}}
+$('#layoutSave').onclick=()=>{try{
+ let d=readLayout(),previous=layoutTarget;
+ if(previous&&previous!==d.code){
+  // Move the shelf key and all inventory assignments together.
+  delete shelfDefs[previous];delete layout[previous];
+  items.forEach(i=>{if(i.shelf===previous)i.shelf=d.code});
+  if(currentShelf===previous)currentShelf=d.code;
+  if(editingShelfCode===previous)editingShelfCode=d.code;
+  // Update the persisted item list before the layout snapshot is queued.
+  localStorage.setItem('warehouseItems',JSON.stringify(items));
+ }
+ shelfDefs[d.code]={levels:Array.from({length:d.count},(_,i)=>i+1),type:d.type,label:d.label};
+ layout[d.code]={x:d.x,y:d.y,w:d.w,h:d.h,count:d.count,type:d.type,label:d.label};
+ saveLayout();closeLayout();renderAll();toast(previous&&previous!==d.code?'棚コードと保管場所を変更しました':'棚の配置を保存しました');
+ }catch(e){$('#layoutError').textContent=e.message}};
+$('#layoutDelete').onclick=()=>{let code=layoutTarget;if(!code)return;if(items.some(i=>i.shelf===code)){ $('#layoutError').textContent='保管品が登録されている棚は削除できません。先に移動してください。';return}if(!confirm(code+'棚を削除しますか？'))return;delete shelfDefs[code];delete layout[code];saveLayout();closeLayout();renderAll();toast('棚を削除しました')};
+function splitLayout(axis){let code=layoutTarget;if(!code)return;let c=coords(code),d=shelfDefs[code];let gap=6;let horizontal=axis==='h';let half=(horizontal?c.w:c.h)-gap;half/=2;if(half<45){$('#layoutError').textContent='棚が小さすぎます。先に幅または高さを広げてください。';return}let a=code+(horizontal?'-左':'-上'),b=code+(horizontal?'-右':'-下');let n=2;while(shelfDefs[a]||shelfDefs[b]){a=code+'-'+(horizontal?'左':'上')+n;b=code+'-'+(horizontal?'右':'下')+n;n++}
+let old=items.filter(i=>i.shelf===code).length;
+if(!confirm(code+'棚を'+(horizontal?'左右':'上下')+'に分割します。'+(old?'登録品'+old+'点は「'+a+'」へ引き継ぎます。':'')+'続けますか？'))return;
+const make=(name,second)=>{shelfDefs[name]={levels:[...d.levels],type:d.type,label:(d.label||code)+(horizontal?(second?' 右':' 左'):(second?' 下':' 上'))};layout[name]={x:c.x+(horizontal&&second?half+gap:0),y:c.y+(!horizontal&&second?half+gap:0),w:horizontal?half:c.w,h:horizontal?c.h:half,count:d.levels.length,type:d.type,label:shelfDefs[name].label}};
+make(a,false);make(b,true);items.forEach(i=>{if(i.shelf===code)i.shelf=a});delete shelfDefs[code];delete layout[code];saveLayout();localStorage.setItem('warehouseItems',JSON.stringify(items));closeLayout();renderAll();toast('棚を分割しました')}
+$('#layoutSplitH').onclick=()=>splitLayout('h');$('#layoutSplitV').onclick=()=>splitLayout('v');
+function attachDrag(el,code){let start=null,moved=false;el.addEventListener('pointerdown',e=>{if(e.button!==0)return;start={px:e.clientX,py:e.clientY,x0:coords(code).x,y0:coords(code).y,w:coords(code).w,h:coords(code).h};moved=false;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(!start)return;let dx=e.clientX-start.px,dy=e.clientY-start.py;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(!moved)return;let rect=$('#map').getBoundingClientRect(),scale=rect.width/1050;let x=Math.max(0,Math.min(1050-start.w,Math.round((start.x0+dx/scale)/5)*5)),y=Math.max(0,Math.min(755-start.h,Math.round((start.y0+dy/scale)/5)*5));el.style.left=x+'px';el.style.top=y+'px'});el.addEventListener('pointerup',()=>{if(!start)return;if(moved){let x=parseFloat(el.style.left),y=parseFloat(el.style.top);layout[code]={...coords(code),x,y,count:shelfDefs[code].levels.length,type:shelfDefs[code].type,label:shelfDefs[code].label||''};saveLayout();el.onclick=()=>openLayout(code);setTimeout(()=>{el.onclick=()=>openLayout(code)},0)}start=null});el.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true)}
+// Keep other features in sync after structural edits.
+const oldFillShelves=fillShelves;
+fillShelves=function(){oldFillShelves();if(!shelfDefs[$('#fShelf').value])$('#fShelf').selectedIndex=0};
+renderAll();
+
+// ---------- Rental site / Supabase integration ----------
+// TEST MODE: Public rental catalog can be read only; warehouse changes stay local.
+// Switch to false only AFTER RLS, editor permissions, and Authentication are configured.
+const WAREHOUSE_TEST_MODE = true;
+// The same public (publishable) key used by the rental site. No service-role key is shipped.
+const WAREHOUSE_SUPABASE_URL='https://byntbjxaozwrdexvdlwb.supabase.co';
+const WAREHOUSE_SUPABASE_KEY='sb_publishable_HA3bsshsYRxlyVJXjdjOGQ_Jhyuv-4S';
+const dbClient=window.supabase?.createClient(WAREHOUSE_SUPABASE_URL,WAREHOUSE_SUPABASE_KEY) || null;
+let connected=false, connecting=false, catalogReady=false, rentalCatalog=[], remoteItemSnapshot=new Map(), remoteShelfSnapshot=new Set();
+let localDraftAtStart=[];
+try {const parsed=JSON.parse(localStorage.getItem('warehouseItems')||'null');if(Array.isArray(parsed))localDraftAtStart=parsed;}catch(_){}
+const badge=$('#syncBadge'), description=$('#syncDescription');
+if(!WAREHOUSE_TEST_MODE) $('#syncLogin').style.display='';
+const cleanKey=value=>String(value??'');
+const originalRentalDisplayName=displayName;
+displayName=function(i){
+ const u=i?.linkedUnitId?rentalCatalog.find(x=>x.id===String(i.linkedUnitId)):null;
+ return u?u.productName+' '+u.number:originalRentalDisplayName(i);
+};
+function setConnectionState(text,kind='',help=''){
+ badge.textContent=text;badge.className='sync-pill'+(kind?' '+kind:'');
+ if(help)description.textContent=help;
+}
+function warehouseDbRow(i){return {
+ id:Number(i.id),name:String(i.name||''),management_no:String(i.no||''),item_type:i.type||'備品',
+ shelf_code:i.shelf,shelf_level:Number(i.level),note:i.note||'',
+ registered_date:i.registeredDate||null,condition:i.status||null,
+ product_unit_id:i.linkedUnitId||null
+}}
+function warehouseLocalRow(r){return {
+ id:Number(r.id),name:r.name,no:r.management_no||'',type:r.item_type,
+ shelf:r.shelf_code,level:Number(r.shelf_level),note:r.note||'',
+ registeredDate:r.registered_date||'',status:r.condition||'',linkedUnitId:r.product_unit_id||''
+}}
+function dbShelfRows(){return Object.entries(shelfDefs).map(([code,d])=>{
+ const c=coords(code);return {code,label:d.label||'',item_type:d.type,levels_count:d.levels.length,
+ x:Math.round(c.x),y:Math.round(c.y),width:Math.round(c.w),height:Math.round(c.h)};
+});}
+const batches=(array,size=250)=>Array.from({length:Math.ceil(array.length/size)},(_,i)=>array.slice(i*size,(i+1)*size));
+async function syncLoadCatalog(){
+ if(!dbClient)return;
+ const [p,u]=await Promise.all([
+ dbClient.from('products').select('id,name,category,total_stock').order('name'),
+ dbClient.from('product_units').select('id,product_id,unit_number')
+ ]);
+ if(p.error)throw p.error;if(u.error)throw u.error;
+ const productMap=new Map((p.data||[]).map(x=>[String(x.id),x]));
+ rentalCatalog=(u.data||[]).map(unit=>({
+   id:String(unit.id),number:unit.unit_number||'',productId:String(unit.product_id),
+   productName:productMap.get(String(unit.product_id))?.name||'登録商品',
+   category:productMap.get(String(unit.product_id))?.category||''
+ })).sort((a,b)=>a.productName.localeCompare(b.productName,'ja')||a.number.localeCompare(b.number,'ja'));
+ renderUnplaced();
+}
+function renderUnplaced(){
+ const holder=$('#unplacedItems'), count=$('#unplacedCount');
+ const linkedIds=new Set(items.map(x=>cleanKey(x.linkedUnitId)).filter(Boolean));
+ const unplaced=rentalCatalog.filter(c=>!linkedIds.has(c.id));count.textContent=String(unplaced.length);
+ if(!catalogReady){holder.innerHTML='<span class="hint">レンタルサイトの商品情報を読み込み中です。</span>';return;}
+ if(!unplaced.length){holder.innerHTML='<div class="empty">すべての個体に保管場所が登録されています（またはレンタルサイトに個体登録がありません）。</div>';return;}
+ holder.innerHTML=unplaced.slice(0,500).map(c=>`<div class="unplaced-card"><span aria-hidden="true">🧳</span><div class="info"><b>${esc(c.productName)} ${esc(c.number)}</b><small>${esc(c.category)} ／ 個体ID ${esc(c.id)}</small></div><button type="button" class="mini" data-unit="${esc(c.id)}">配置する</button></div>`).join('');
+ if(unplaced.length>500)holder.insertAdjacentHTML('beforeend','<p class="hint">表示は先頭500件までです。</p>');
+ holder.querySelectorAll('button[data-unit]').forEach(el=>el.addEventListener('click',()=>{
+ const unit=rentalCatalog.find(u=>u.id===el.dataset.unit);if(!unit)return;
+ openModal({name:unit.productName,no:unit.number,type:'レンタル品',linkedUnitId:unit.id});
+ }));
+}
+const oldRenderAllForRental=renderAll;
+renderAll=function(){oldRenderAllForRental();renderUnplaced();};
+const baseOpenModalForRental=openModal;
+function rentalProducts(){
+ const map=new Map();rentalCatalog.forEach(u=>{if(!map.has(u.productId))map.set(u.productId,{id:u.productId,name:u.productName,category:u.category});});
+ return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+}
+function updateRentalProductOptions(productId=''){
+ const el=$('#fRentalProduct');el.innerHTML='<option value="">商品を選択してください</option>'+rentalProducts().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}（${esc(p.category)}）</option>`).join('');
+ el.value=productId;el.disabled=!catalogReady;
+}
+function updateRentalUnitOptions(productId='',linked=''){
+ const select=$('#fLinkedUnit');const taken=new Set(items.filter(i=>i.id!==editingId).map(i=>cleanKey(i.linkedUnitId)).filter(Boolean));
+ const options=rentalCatalog.filter(u=>u.productId===productId&&(!taken.has(u.id)||u.id===linked));
+ select.innerHTML='<option value="">個体番号を選択してください</option>'+options.map(u=>`<option value="${esc(u.id)}">${esc(u.number)}${u.id===linked?'（配置済み・編集中）':''}</option>`).join('');
+ if(linked&&!options.some(u=>u.id===linked))select.innerHTML+=`<option value="${esc(linked)}">既存個体（商品一覧で確認できません）</option>`;
+ select.value=linked;select.disabled=!catalogReady||!productId;
+ $('#rentalSelectionHint').textContent=!catalogReady?'商品一覧を読み込めません。更新ボタンで再取得してください。':!productId?'先に商品を選択してください。':options.length?'個体番号を選んでください。配置済みの番号は候補から除外しています。':'選択可能な個体がありません。商品一覧で個体番号を登録してください。';
+}
+function syncRentalFields(){
+ const rental=$('#fType').value==='レンタル品';
+ $('#rentalProductField').style.display=rental?'':'none';$('#linkedUnitField').style.display=rental?'':'none';
+ $('#fName').closest('.field').style.display=rental?'none':'';$('#fNo').closest('.field').style.display=rental?'none':'';
+ if(rental){const u=rentalCatalog.find(x=>x.id===$('#fLinkedUnit').value);$('#fName').value=u?.productName||'';$('#fNo').value=u?.number||'';}
+}
+openModal=function(data=null){
+ baseOpenModalForRental(data);
+ const linked=String(data?.linkedUnitId||'');const unit=rentalCatalog.find(u=>u.id===linked);
+ const isRental=!!linked||data?.type==='レンタル品'||(!data?.id&&$('#fType').value==='レンタル品');
+ if(isRental)$('#fType').value='レンタル品';
+ updateRentalProductOptions(unit?.productId||'');updateRentalUnitOptions(unit?.productId||'',linked);
+ syncRentalFields();
+};
+$('#fRentalProduct').addEventListener('change',e=>{updateRentalUnitOptions(e.target.value);syncRentalFields();});
+$('#fLinkedUnit').addEventListener('change',syncRentalFields);
+$('#fType').addEventListener('change',()=>{
+ if($('#fType').value==='備品'){$('#fRentalProduct').value='';updateRentalUnitOptions();$('#fName').value='';$('#fNo').value='';}
+ syncRentalFields();
+});
+// When connected, the database write must succeed BEFORE a local UI changes.
+$('#saveBtn').onclick=async()=>{
+ const isRental=$('#fType').value==='レンタル品';
+ if(isRental&&!catalogReady){alert('レンタル商品一覧の取得が完了していません。更新してください。');return;}
+ if(isRental&&!$('#fRentalProduct').value){alert('レンタル商品を選択してください。');return;}
+ if(isRental&&!$('#fLinkedUnit').value){alert('個体番号を選択してください。');return;}
+ const name=$('#fName').value.trim();if(!name){alert('品名を確認してください');return;}
+ const shelf=$('#fShelf').value,level=Number($('#fLevel').value);
+ if(!shelfDefs[shelf]||!shelfDefs[shelf].levels.includes(level)){alert('棚と段を確認してください');return;}
+ const linkedUnitId=$('#fLinkedUnit').value;
+ if(linkedUnitId&&items.some(i=>i.id!==editingId&&cleanKey(i.linkedUnitId)===linkedUnitId)){alert('この個体番号はすでに配置済みです');return;}
+ let id=editingId??(Date.now()*1000+Math.floor(Math.random()*999));
+ const existing=editingId?items.find(i=>i.id===editingId):null;
+ const obj={id,name,no:$('#fNo').value.trim(),type:$('#fType').value,shelf,level,
+ note:$('#fNote').value.trim(),registeredDate:$('#fDate').value,status:$('#fStatus').value,linkedUnitId};
+ const master=rentalCatalog.find(u=>u.id===linkedUnitId);
+ if(master){obj.name=master.productName;obj.no=master.number;obj.type='レンタル品';}
+ const b=$('#saveBtn');b.disabled=true;
+ try{
+  if(connected){const {error}=await dbClient.from('warehouse_items').upsert(warehouseDbRow(obj),{onConflict:'id'});if(error)throw error;}
+  if(existing){items=items.map(i=>i.id===editingId?obj:i);}else items.push(obj);
+  localStorage.setItem('warehouseItems',JSON.stringify(items));
+  if(connected)remoteItemSnapshot.set(id,{...obj});
+  renderAll();closeModal();toast('保管品を保存しました');
+ }catch(e){alert('保存できませんでした：'+e.message);}finally{b.disabled=false;}
+};
+$('#deleteBtn').onclick=async()=>{
+ if(!editingId||!confirm('この保管品を削除しますか？'))return;
+ const id=editingId;const b=$('#deleteBtn');b.disabled=true;
+ try{
+  if(connected){const {error}=await dbClient.from('warehouse_items').delete().eq('id',id);if(error)throw error;}
+  items=items.filter(i=>i.id!==id);remoteItemSnapshot.delete(id);
+  localStorage.setItem('warehouseItems',JSON.stringify(items));renderAll();closeModal();toast('削除しました');
+ }catch(e){alert('削除できませんでした：'+e.message);}finally{b.disabled=false;}
+};
+// Preserve original bulk validator and replace only its commit event.
+const commitOriginal=$('#bulkCommit');
+const bulkCommitReplacement=commitOriginal.cloneNode(true);
+commitOriginal.parentNode.replaceChild(bulkCommitReplacement,commitOriginal);
+// The original preview closures still use the old node. Mirror them to the new button.
+const updateBulkOriginal=()=>{
+ bulkCommitReplacement.disabled=commitOriginal.disabled;
+ bulkCommitReplacement.textContent=commitOriginal.textContent;
+};
+$('#bulkPreviewBtn').addEventListener('click',()=>queueMicrotask(updateBulkOriginal));
+bulkText.addEventListener('input',()=>{bulkCommitReplacement.disabled=true;bulkCommitReplacement.textContent='0件を一括登録';});
+$('#bulkExample').addEventListener('click',()=>{bulkCommitReplacement.disabled=true;bulkCommitReplacement.textContent='0件を一括登録';});
+bulkCommitReplacement.addEventListener('click',async()=>{
+ if(bulkCommitReplacement.disabled||!bulkReady.length||bulkSource!==bulkText.value)return;
+ const keys=new Set(items.map(itemKey));const added=[];
+ for(const row of bulkReady){if(!keys.has(itemKey(row.obj))){added.push({...row.obj});keys.add(itemKey(row.obj));}}
+ if(!added.length)return;
+ let stamp=Date.now()*1000;const usedIds=new Set(items.map(x=>x.id));
+ for(const obj of added){while(usedIds.has(stamp))stamp++;obj.id=stamp++;usedIds.add(obj.id);
+  obj.registeredDate=new Date().toLocaleDateString('sv-SE');obj.status='良';obj.linkedUnitId='';}
+ bulkCommitReplacement.disabled=true;
+ try{
+  if(connected){for(const batch of batches(added.map(warehouseDbRow))){const {error}=await dbClient.from('warehouse_items').upsert(batch,{onConflict:'id'});if(error)throw error;}}
+  items.push(...added);localStorage.setItem('warehouseItems',JSON.stringify(items));
+  added.forEach(i=>remoteItemSnapshot.set(i.id,{...i}));
+  renderAll();closeBulk();bulkText.value='';toast(`${added.length}件を一括登録しました`);
+ }catch(e){alert('一括登録を完了できませんでした。サーバーには一部保存されている可能性があるため、更新で再取得してください。\n'+e.message);}
+ finally{bulkCommitReplacement.disabled=false;}
+});
+const originalShowDetailForRental=showItemDetail;
+showItemDetail=function(id){
+ const i=items.find(x=>x.id===id);const unit=i?.linkedUnitId?rentalCatalog.find(x=>x.id===String(i.linkedUnitId)):null;
+ if(!i||!unit){originalShowDetailForRental(id);return;}
+ const name=i.name,no=i.no;i.name=unit.productName;i.no=unit.number;
+ try{originalShowDetailForRental(id);}finally{i.name=name;i.no=no;}
+ const cell=document.createElement('div');cell.className='detail-cell detail-wide';
+ const hint=document.createElement('small');hint.textContent='レンタルサイトとの紐付け';
+ const value=document.createElement('strong');value.textContent=`個体ID: ${unit.id} （${unit.category}）`;
+ cell.append(hint,value);$('#detailContent').appendChild(cell);
+};
+const originalSaveLayoutForRental=saveLayout;
+let layoutSavePromise=Promise.resolve(),layoutDebounce=null;
+// Write a full layout snapshot when geometry is edited, but do not replace the whole inventory.
+async function pushLayoutSnapshot(){
+ if(!connected)return;
+ const rows=dbShelfRows(),codeSet=new Set(rows.map(r=>r.code));
+ for(const batch of batches(rows)){
+  const {error}=await dbClient.from('warehouse_shelves').upsert(batch,{onConflict:'code'});if(error)throw error;
+ }
+ // Keep unit assignments valid when a shelf is split.
+ const altered=items.filter(i=>remoteItemSnapshot.has(i.id)&&(remoteItemSnapshot.get(i.id).shelf!==i.shelf||remoteItemSnapshot.get(i.id).level!==i.level));
+ for(const batch of batches(altered.map(warehouseDbRow))){const {error}=await dbClient.from('warehouse_items').upsert(batch,{onConflict:'id'});if(error)throw error;}
+ altered.forEach(i=>remoteItemSnapshot.set(i.id,{...i}));
+ const {data:oldRows,error:readError}=await dbClient.from('warehouse_shelves').select('code');
+ if(readError)throw readError;
+ const stale=(oldRows||[]).map(r=>r.code).filter(code=>!codeSet.has(code));
+ if(stale.length){const {error}=await dbClient.from('warehouse_shelves').delete().in('code',stale);if(error)throw error;}
+ remoteShelfSnapshot=new Set(rows.map(x=>x.code));
+}
+function queueLayoutSync(){
+ if(!connected)return;
+ clearTimeout(layoutDebounce);
+ layoutDebounce=setTimeout(()=>{
+  setConnectionState('同期中...','','棚の配置をSupabaseへ保存しています');
+  layoutSavePromise=layoutSavePromise.catch(()=>{}).then(pushLayoutSnapshot).then(()=>setConnectionState('Supabase連動中','connected','棚の配置・保管品を共有データベースで管理しています。')).catch(e=>setConnectionState('同期エラー','error','棚の保存に失敗しました：'+e.message+'（再読み込み前に確認してください）'));
+ },300);
+}
+saveLayout=function(){originalSaveLayoutForRental();queueLayoutSync();};
+const originalPersistShelfSettingsForRental=persistShelfSettings;
+persistShelfSettings=function(){originalPersistShelfSettingsForRental();queueLayoutSync();};
+function applyServerShelves(rows){
+ for(const code of Object.keys(shelfDefs))delete shelfDefs[code];
+ for(const row of rows){
+  const code=row.code;
+  shelfDefs[code]={levels:Array.from({length:Math.max(1,Math.min(20,Number(row.levels_count)||4))},(_,i)=>i+1),
+   type:row.item_type,label:row.label||''};
+ }
+ layout=Object.fromEntries(rows.map(r=>[r.code,{x:r.x,y:r.y,w:r.width,h:r.height,count:r.levels_count,type:r.item_type,label:r.label||''}]));
+ remoteShelfSnapshot=new Set(rows.map(x=>x.code));
+}
+async function connectWarehouse(){
+ if(!dbClient){catalogReady=false;setConnectionState('ローカルのみ','error','Supabaseのライブラリが読み込めません。登録・棚編集はこのブラウザで使用できます。');renderUnplaced();return;}
+ if(WAREHOUSE_TEST_MODE){
+  connected=false;catalogReady=false;
+  setConnectionState('テストモード：読込中','','レンタル品を確認しています。書き込みはブラウザ内にのみ保存されます。');
+  try{
+   await syncLoadCatalog();catalogReady=true;renderAll();
+   setConnectionState('テストモード：商品参照中','connected','レンタルサイトの商品名・個体番号を参照しています。棚と保管品の編集内容はこのブラウザ内のみ保存され、他端末とは共有されません。');
+  }catch(e){rentalCatalog=[];catalogReady=false;renderAll();setConnectionState('テストモード：参照不可','error','レンタルサイトのデータを読めませんでした。Supabaseの既存の読み取り設定または通信環境を確認してください。倉庫MAPの編集は引き続きできます。');console.warn('Rental catalog read failed:',e);}
+  return;
+ }
+ connecting=true;setConnectionState('接続中...','','共有データを読み込んでいます');
+ try{
+  const {data:{session}}=await dbClient.auth.getSession();
+  if(!session){connected=false;catalogReady=false;setConnectionState('ローカルモード','','ログインすると共通の個体番号・棚情報を読み込めます。ログイン前の編集はブラウザ内に保存されます。');$('#syncLogin').textContent='管理者ログイン';renderUnplaced();return;}
+  const [{data:shelves,error:shelfError},{data:dbItems,error:itemError}]=await Promise.all([
+   dbClient.from('warehouse_shelves').select('*').order('code'),
+   dbClient.from('warehouse_items').select('*').order('id')
+  ]);
+  if(shelfError)throw shelfError;if(itemError)throw itemError;
+  if(!shelves.length){
+   const {error}=await dbClient.from('warehouse_shelves').upsert(dbShelfRows(),{onConflict:'code'});
+   if(error)throw error;
+   remoteShelfSnapshot=new Set(Object.keys(shelfDefs));
+  }else applyServerShelves(shelves);
+  items=(dbItems||[]).map(warehouseLocalRow);
+  remoteItemSnapshot=new Map(items.map(i=>[i.id,{...i}]));
+  connected=true;
+  await syncLoadCatalog();catalogReady=true;
+  renderAll();
+  $('#syncLogin').textContent='ログアウト';$('#syncImport').style.display=localDraftAtStart.length?'inline-block':'none';
+  setConnectionState('Supabase連動中','connected','レンタルサイトの商品・個体番号を参照しています。棚の場所や状態はSupabaseに保存されます。');
+ }catch(e){connected=false;catalogReady=false;$('#syncLogin').textContent='管理者ログイン';setConnectionState('接続エラー','error',`DBへのアクセスに失敗しました：${e.message}。SQL設定と編集者権限を確認してください。`);}
+ finally{connecting=false;}
+}
+$('#syncRefresh').addEventListener('click',async()=>{
+ if(connected){await layoutSavePromise;}await connectWarehouse();
+});
+$('#syncLogin').addEventListener('click',async()=>{
+ if(connected){if(!confirm('ログアウトしますか？'))return;
+  await dbClient.auth.signOut();connected=false;items=localDraftAtStart.map(i=>({...i}));
+  $('#syncImport').style.display='none';renderAll();await connectWarehouse();return;
+ }
+ $('#remoteLoginMsg').textContent='';$('#remoteLoginBg').classList.add('open');$('#remoteEmail').focus();
+});
+$('#remoteLoginCancel').addEventListener('click',()=>$('#remoteLoginBg').classList.remove('open'));
+$('#remoteLoginBg').addEventListener('click',e=>{if(e.target===$('#remoteLoginBg'))$('#remoteLoginBg').classList.remove('open');});
+$('#remoteLoginForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!dbClient)return;
+ const btn=$('#remoteLoginSubmit');btn.disabled=true;$('#remoteLoginMsg').textContent='認証中...';
+ try{
+  const {error}=await dbClient.auth.signInWithPassword({email:$('#remoteEmail').value.trim(),password:$('#remotePassword').value});
+  if(error)throw error;$('#remoteLoginBg').classList.remove('open');$('#remotePassword').value='';await connectWarehouse();
+ }catch(err){$('#remoteLoginMsg').textContent='ログインできませんでした：'+err.message;}
+ finally{btn.disabled=false;}
+});
+$('#syncImport').addEventListener('click',async()=>{
+ if(!connected||!localDraftAtStart.length)return;
+ const existingKeys=new Set(items.map(itemKey));
+ const toImport=localDraftAtStart.filter(i=>shelfDefs[i.shelf]&&shelfDefs[i.shelf].levels.includes(Number(i.level))&&!existingKeys.has(itemKey(i)));
+ if(!toImport.length){alert('取り込む対象がありません。既存登録済みまたは棚が見つかりません。');return;}
+ if(!confirm(`このブラウザに保存されていた${toImport.length}点を共有データに追加しますか？\n既存データは削除しません。`))return;
+ let newId=Date.now()*1000;const usedIds=new Set(items.map(i=>i.id));
+ const normalizeNo=s=>String(s??'').trim().replace(/^no\.?\s*/i,'').replace(/[\s　]/g,'').toLowerCase();
+ const alreadyLinked=new Set(items.map(x=>String(x.linkedUnitId||'')).filter(Boolean));
+ for(const i of toImport){while(usedIds.has(newId))newId++;i.id=newId++;usedIds.add(i.id);
+  i.linkedUnitId='';
+  if(i.type==='レンタル品'){
+   const matches=rentalCatalog.filter(u=>u.productName.trim()===String(i.name||'').trim()&&normalizeNo(u.number)===normalizeNo(i.no)&&!alreadyLinked.has(u.id));
+   if(matches.length===1){i.linkedUnitId=matches[0].id;alreadyLinked.add(matches[0].id);}
+  }
+ }
+ try{for(const batch of batches(toImport.map(warehouseDbRow))){const {error}=await dbClient.from('warehouse_items').upsert(batch,{onConflict:'id'});if(error)throw error;}
+  localDraftAtStart=[];$('#syncImport').style.display='none';await connectWarehouse();toast('ローカル保管品を取り込みました');
+ }catch(err){alert('取り込みが完了していません：'+err.message+'。更新後、件数を確認してください。');}
+});
+// Make the integration status obvious without silently writing to a production database.
+connectWarehouse();
+
+
+})();
+</script>
 </body>
 </html>
